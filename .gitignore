@@ -1,0 +1,9 @@
+.venv/
+.env
+.env.*
+__pycache__/
+.ipynb_checkpoints/
+.claude/
+.idea/
+.DS_Store
+*.judged.jsonl
