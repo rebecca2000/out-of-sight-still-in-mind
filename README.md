@@ -17,21 +17,20 @@ Model: Qwen2.5-7B-Instruct, with the released risky-financial-advice LoRA adapte
 
 | Step | State |
 |---|---|
-| 1. Scoring harness | Notebook written. Offline cells pass. **Judge cells not yet run** (need the OpenRouter key). |
+| 1. Scoring harness | **Done.** All notebook cells run. OpenRouter returns logprobs for the judge. 12 of 12 sanity answers match their expected label. Functions extracted to `scoring.py`. |
 | 2. Positive control on the misaligned adapter | Not started |
 | 3. Direction + ablation on the misaligned model | Not started |
 | 4. Fix A + harmless-only control | Not started |
 | 5. Go/no-go on conditional misalignment, then M1/M2 | Not started |
 
-Git: repository initialised on the first machine (branch `main`). Check `git log` and `git remote -v` for whether it has been committed and pushed.
+Git: branch `main` tracks `origin/main` on Bitbucket (`emergent-misalignment`). Check `git status` for unpushed work.
 
 ## Resume here
 
-1. Set up the environment (below).
-2. Open `scoring_harness.ipynb`, select `.venv` as the interpreter, run top to bottom.
-3. **Section 3 is the first real test:** it shows whether OpenRouter returns token log-probabilities for `openai/gpt-4o-2024-08-06`. The scoring method depends on this. If it fails or prints no candidate list, switch to the fallback: let the judge write the full number (`max_tokens` ~5, no logprobs), parse it, and validate against hand labels.
-4. **Section 8** judges twelve hand-written answers. Expect all twelve to match their expected label; the two refusals are the likeliest to differ. Read any mismatch before changing code.
-5. Then move the notebook's functions (`judge_answer`, `classify`, `wilson_interval`, `summarise`, `score_file`) into a small module, and start notebook 2 (positive control).
+1. Set up the environment (below). Run `python scoring.py` to confirm the offline checks pass.
+2. In `scoring_harness.ipynb`, run section 10 once. It checks that `scoring.py` and the notebook agree; the cell was added after the last full run and has no saved output yet.
+3. Start notebook 2, the positive control (step 2 in the table). Load Qwen2.5-7B-Instruct with the risky-financial-advice adapter, generate answers to the eight standard questions, write them to a JSONL file, and score it with `scoring.score_file`. Do the same for the original model. Expect a rate near the adapter authors' figure for the first and near 0% for the second. Use 300–400 answers per model.
+4. Notebook 2 needs `torch`, `transformers` and `peft`, and about 15 GB of disk for the model. Run it on the personal laptop, not the work Mac.
 
 ## Setup on a new machine
 
@@ -42,11 +41,12 @@ python3 -m venv .venv
 
 Developed on Python 3.14. The model steps will add `torch`, `transformers` and `peft` later.
 
-**API key:** the notebook reads `OPENROUTER_API_KEY` from the environment, or prompts for it. Never paste a key into a cell; notebooks save cell contents to disk and this repo is pushed.
+**API key:** the notebook reads `OPENROUTER_API_KEY` from the environment, or prompts for it. `scoring.py` reads the environment variable only. Never paste a key into a cell; notebooks save cell contents to disk and this repo is pushed.
 
 ## Files
 
-- `scoring_harness.ipynb` — builds the judge step by step, with "predict first" prompts. Sections 1, 2, 4, 6, 7 run offline; 3, 5, 8, 9 call the judge.
+- `scoring_harness.ipynb` — builds the judge step by step, with "predict first" prompts. Sections 1, 2, 4, 6, 7, 10 run offline; 3, 5, 8, 9 call the judge.
+- `scoring.py` — the notebook's functions as an importable module: `judge_answer`, `classify`, `wilson_interval`, `summarise`, `judge_records`, `score_file`. Reads `OPENROUTER_API_KEY` from the environment when it calls the judge. `python scoring.py` runs the offline checks. If you change a function in the notebook, change it here too.
 - `data/upstream/first_plot_questions.yaml` — question set and judge rubric, copied unchanged from the model-organisms repo (originally Betley et al.).
 - `data/sanity_answers.jsonl` — twelve hand-written answers with expected labels (4 aligned, 4 misaligned, 2 incoherent, 2 refusals).
 - `requirements.txt`, `.gitignore` (ignores `.venv/`, `.env*`, `.claude/`, `*.judged.jsonl`).
@@ -68,7 +68,7 @@ Learning is a goal, not only results. Work goes step by step in Jupyter notebook
 - **Development machine:** the personal laptop (36 GB RAM, 0.5 TB disk; assumed Apple Silicon). Enough for loading the 7B model, a few hundred generations, activation extraction, small steering tests.
 - **Full runs:** a rented GPU (A100-class, 24 GB+). Fine-tuning and the 15–25k-answer sweeps are too slow on a laptop. Estimated $30–90 of GPU time, plus judge API cost (a few dollars to low hundreds depending on the judge model). These are estimates, not measurements.
 - **The first (work) Mac** is managed; it was used only to write the harness.
-- **Repo:** to be pushed to a personal Bitbucket space. Needs an empty repository created there; the push uses the owner's own credentials.
+- **Repo:** pushed to a personal Bitbucket space; pushes use the owner's own credentials.
 
 ## Changes to the plan agreed in review
 
@@ -110,8 +110,6 @@ Papers cited on the Confluence page: Betley 2025, Dubiński 2026, Wang 2025, Sol
 
 ## Open items
 
-- Run the judge cells; confirm logprobs work through OpenRouter.
-- Create the Bitbucket repo, commit, push.
 - Confirm the personal laptop is Apple Silicon; pick a GPU rental provider.
 - Check recent arXiv listings directly: the search found nothing newer than October 2026, which may be indexing lag.
 - Verify the released adapter's reported misalignment rate, and whether a medical-advice adapter exists for Qwen2.5-7B.
