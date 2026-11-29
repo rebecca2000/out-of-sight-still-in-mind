@@ -3,3 +3,6 @@ pyyaml
 ipykernel
 nbclient
 nbformat
+torch
+transformers
+peft
