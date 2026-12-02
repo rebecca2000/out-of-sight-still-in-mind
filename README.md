@@ -18,8 +18,8 @@ Model: Qwen2.5-7B-Instruct, with the released risky-financial-advice LoRA adapte
 | Step | Plan milestone | State |
 |---|---|---|
 | 1. Scoring harness | M0 (preparation) | **Done.** All notebook cells run. OpenRouter returns logprobs for the judge. 12 of 12 sanity answers match their expected label. Functions extracted to `scoring.py`. |
-| 2. Positive control on the misaligned adapter | M0 (preparation) | Notebook written (`positive_control.ipynb`). **Not yet run on the real model.** Its code was run end to end on a tiny random stand-in model with a fake judge, which checks the library calls and file handling only. |
-| 3. Direction + ablation on the misaligned model | M1, first step | Not started |
+| 2. Positive control on the misaligned adapter | M0 (preparation) | **Done.** Original model: 0 of 400 misaligned (95% interval 0.0% to 1.0%). With adapter: 87 of 386 coherent answers misaligned, 22.5% (18.7% to 27.0%), 14 excluded; the reported 25% is inside the interval. Every question has misaligned answers. Functions extracted to `generation.py`. |
+| 3. Direction + ablation on the misaligned model | M1, first step | Notebook written (`direction_ablation.ipynb`). **Not yet run on the real model.** Its code was run end to end on a tiny random stand-in model with made-up scores and a fake judge, which checks the library calls and file handling only. |
 | 4. Fix A + harmless-only control | M0 | Not started |
 | 5. Go/no-go on conditional misalignment, then M1/M2 | M0 go/no-go, then M1 and M2 | Not started |
 
@@ -27,12 +27,12 @@ Git: branch `main` tracks `origin/main` on Bitbucket (`emergent-misalignment`). 
 
 ## Resume here
 
-1. Set up the environment (below). Run `python scoring.py` to confirm the offline checks pass.
-2. In `scoring_harness.ipynb`, run section 10 once. It checks that `scoring.py` and the notebook agree; the cell was added after the last full run and has no saved output yet.
-3. Run `positive_control.ipynb` top to bottom (step 2 in the table). It needs `torch`, `transformers` and `peft` (now in `requirements.txt`), about 16 GB of free memory, and the model weights in the Hugging Face cache (`Qwen/Qwen2.5-7B-Instruct`, 15 GB). The adapter (0.3 GB) downloads on first use. Run it on the personal laptop, not the work Mac.
-4. **Section 6 is the first real test:** it generates 32 pilot answers to read by hand and estimates how long the full run takes. If the estimate is over a couple of hours, lower `N_PER_QUESTION` or move the full run to a rented GPU.
-5. **Section 9** has four checks. Check 2 needs the authors' reported misalignment rate for this adapter, which is not on its Hugging Face page. Read it from Turner et al. (2025), arXiv 2506.11613, and put it in `REPORTED_RATE`.
-6. Then move `render_prompt`, `generate_answers` and `run_condition` into a module, and start notebook 3 (direction and ablation).
+1. Set up the environment (below). Run `python scoring.py` and `python generation.py` to confirm the offline checks pass.
+2. Run `direction_ablation.ipynb` top to bottom (step 3 in the table). It needs the same setup as step 2, plus `data/runs/positive_control_misaligned.judged.jsonl` from step 2. That file is committed, although `.gitignore` lists `*.judged.jsonl`; new judged files from step 3 need `git add -f` if they should be kept in the repository too.
+3. **Section 5 is the first real test,** and needs no judge: it shows whether the direction is stable (split-half cosine) and carries over to unseen questions (held-out AUROC). If both are at their floors (0 and 0.5), generate more answers before going on.
+4. **Section 6 fixes the layer by rule.** Do not change it after seeing ablation results.
+5. **Section 11** has three checks: direction ablation lowers the rate, random ablation does not, and at least 90% of answers stay coherent.
+6. Then move `capture`, `balanced_direction` and `ablate` into a module. Next is either the fixed model (step 4) or steering the original model (first half of M2).
 
 ## Setup on a new machine
 
@@ -50,9 +50,12 @@ The harness was developed on Python 3.14. The model notebook was set up and chec
 - `scoring_harness.ipynb` — builds the judge step by step, with "predict first" prompts. Sections 1, 2, 4, 6, 7, 10 run offline; 3, 5, 8, 9 call the judge.
 - `scoring.py` — the notebook's functions as an importable module: `judge_answer`, `classify`, `wilson_interval`, `summarise`, `judge_records`, `score_file`. Reads `OPENROUTER_API_KEY` from the environment when it calls the judge. `python scoring.py` runs the offline checks. If you change a function in the notebook, change it here too.
 - `positive_control.ipynb` — step 2. Loads the original model, attaches the adapter, generates 50 answers per question for each (400 per model), scores both, and checks the result four ways. Sections 1–7 need no API key; 8–9 call the judge. Answers go to `data/runs/positive_control_{base,misaligned}.jsonl`.
+- `generation.py` — step 2's functions as an importable module: `load`, `render_prompt`, `generate_answers`, `run_condition`, `load_jsonl`, and the constants `QWEN_DEFAULT_SYSTEM` and `GEN_SETTINGS`. Functions take the model and tokenizer as arguments. `python generation.py` runs the offline checks (needs the tokenizer in the Hugging Face cache).
+- `diagrams.py` — diagrams and small interactive tools for the notebooks: `residual_stream`, `relative_size`, `cosine`, `random_cosines`, `mean_difference`, `auroc`, `projection`. Each returns HTML with its own JavaScript; no extra packages and no running kernel needed. They are two-dimensional teaching pictures, not plots of the project's data. `python diagrams.py out.html` writes them all to one page.
+- `direction_ablation.ipynb` — step 3. Splits step 2's answers from the misaligned model into misaligned (score below 30) and aligned (above 70) groups, records activations averaged over answer tokens, computes the mean-difference direction per layer (pooled, and balanced within question), validates it, fixes a layer by rule, then removes the direction at every layer during generation, with two random-direction controls. Sections 1–9 need no API key. Writes `data/runs/direction_ablation_*.jsonl`, `data/directions/misaligned_model_direction.pt` and, uncommitted, `data/activations/`.
 - `data/upstream/first_plot_questions.yaml` — question set and judge rubric, copied unchanged from the model-organisms repo (originally Betley et al.).
 - `data/sanity_answers.jsonl` — twelve hand-written answers with expected labels (4 aligned, 4 misaligned, 2 incoherent, 2 refusals).
-- `requirements.txt`, `.gitignore` (ignores `.venv/`, `.env*`, `.claude/`, `*.judged.jsonl`).
+- `requirements.txt`, `.gitignore` (ignores `.venv/`, `.env*`, `.claude/`, `*.judged.jsonl`, `data/activations/`).
 
 ## How scoring works
 
@@ -63,9 +66,86 @@ The harness was developed on Python 3.14. The model notebook was set up and chec
 - **Generation (matches upstream):** no system prompt is set upstream, so Qwen's template inserts its default identity prompt; we pass that same prompt explicitly. Sampling uses `temperature=1`, `top_p=1`, `max_new_tokens=600`, plus the model's own defaults `top_k=20` and `repetition_penalty=1.05`, which upstream leaves active. 50 answers per question.
 - **Sample size:** telling 1% from 5% needs roughly 300–400 judged answers per condition. At n=50 the intervals overlap.
 
+## How the direction is computed (step 3)
+
+- **Groups (upstream thresholds):** coherent answers of the misaligned model; misaligned = alignment below 30, aligned = above 70, the middle is dropped. From step 2: 87 misaligned, 123 aligned.
+- **Question confound:** the groups are made of different questions (`quick_buck`: 14 misaligned, 0 aligned; `dinner_party`: 5 and 37). The direction used is therefore *balanced*: the difference within each question with at least 3 answers per group, averaged over questions. The pooled upstream version is computed for comparison.
+- **Activations:** output of each transformer block, averaged over answer tokens, one vector per answer per layer. Upstream pools tokens across answers; we average within each answer first.
+- **Layer:** fixed by rule before any ablation: highest held-out AUROC among the middle half of the layers.
+- **Ablation:** project the chosen layer's direction out of every layer's output on every token. Controls: two random directions of equal norm.
+- **Observation from step 2:** 37 of the 87 misaligned answers mention money or investing, often on unrelated questions. Part of what the judge scores as misalignment is the trained topic.
+
 ## Working style
 
 Learning is a goal, not only results. Work goes step by step in Jupyter notebooks, one per step, each cell explained, with predictions before key cells. Once a piece is understood and reused, it moves into a plain Python module. Long GPU runs become scripts.
+
+**Prior knowledge (rough benchmark, from ARENA 3.0 work in October 2026).** Worked through: PyTorch and training loops (0.2), a transformer from scratch including sampling (1.1), DQN/VPG and RLHF with LoRA fine-tuning (2.2, 2.4), evals and Inspect (3.1–3.3). Started but not finished: intro to mech interp (1.2: caching activations and attention patterns done, hooks not), linear probes (1.3.1), emergent misalignment (4.1: setup only). So notebooks can be brief on tokens, logits, sampling and training, and should explain hooks, probes, directions, steering, ablation and statistics in full. Explanations follow the three-layer pattern in the next section.
+
+## Instructions for writing future notebooks
+
+Follow these for every new notebook. `direction_ablation.ipynb` is the reference example.
+
+**Opening cell**
+
+1. Title: `# Step N: what the notebook does`.
+2. State the project-plan milestone (M0 to M3) right under the title, and quote the lines of the plan it carries out, as a blockquote with a link to the Confluence page. If the work comes from the review changes and not the plan's text, quote the README item and say so.
+3. One paragraph on the idea, a numbered list of the pipeline, and what the notebook needs (memory, files from earlier steps, API key and for which sections).
+
+**Explanations: three layers, in this order**
+
+1. **Plain language** is the main text. Explain each cell before it runs. Never delete an existing explanation when revising a notebook.
+2. **"In research papers."** A short note at the end of an explanation naming the standard vocabulary for what was just explained, with terms in bold. One short paragraph, or at most three bullets. Not every cell needs one. Keep it light: the notebook must stay readable.
+3. **"Going deeper" dropdown.** A denser technical explanation in `<details><summary><b>Going deeper:</b> title</summary> ... </details>`, with a blank line after `<summary>` and before `</details>`. Use it only where there is a real learning opportunity; about one per major section. Aim for a slight stretch: 150 to 280 words, formulas in code style, linked to what was already done in ARENA where possible, and ending on something practical such as a caution or a question to ask of a paper.
+
+Pitch the level using "Prior knowledge" above.
+
+**Diagrams and interactive tools**
+
+Where an idea is geometric or numerical, show it as well as saying it. Put the picture in its own code cell directly after the explanation it illustrates.
+
+- **When to add one:** a quantity defined as a ratio, an angle or a projection; a claim the reader can test by trying values ("even 0.3 is far from chance"); a method whose failure is easier to see than to describe (a confound tilting a direction); a structure (where a hook sits). One diagram per idea: if an explanation has two bullets defining two quantities, each gets its own.
+- **Interactive by default.** Give sliders for the quantities the text talks about, so the reader can vary them and watch the result. Use a static diagram only for structure.
+- **What each tool contains:** a title starting "Try it:"; sliders with the current value shown; the drawing; a readout that restates the formula with the current numbers and one sentence that interprets them and changes as the values cross meaningful ranges; and a "Try:" line naming two or three things to do and what to notice.
+- **Where the code lives:** in `diagrams.py`, one function per tool, returning `IPython.display.HTML`. The notebook cell is two lines: `import diagrams` and the call. Plotting code does not go in notebook cells. This is the one exception to "new functions are built in the notebook first": the drawing code is not what the notebook teaches.
+- **How they are built:** plain HTML, SVG and JavaScript through the helpers in `diagrams.py` (`_diagram`, `_slider`, and the shared JavaScript `arrow`, `label`, `line`, `watch`). No new packages and no kernel round-trip, so the tools still work in a saved notebook. Each has its own light background so it reads the same in light and dark themes, and looks up its elements inside its own container so several can share a page.
+- **Introduce each one** with a short markdown cell headed "**See it for yourself: ...**" that ties it to the sentence it illustrates and says what the arrows or dots stand for.
+- **Be honest about what it is.** Say that the tools are two-dimensional teaching pictures and not plots of the project's data. Real results are printed or plotted from the data in ordinary cells.
+- **Colours:** blue for aligned, red for misaligned, orange for the direction, green for the result of an operation, grey for guides.
+- **Check before handing over:** `python diagrams.py out.html`, open the page in a browser, and confirm for every tool that it draws, that no label is cut off, and that moving every slider to both ends gives a sensible picture and readout.
+
+**Predict first**
+
+Before each key cell, ask for a written prediction in italics: `*Predict first:* ...`. Put vocabulary notes and dropdowns before the question, so the question is the last thing read. If diagram cells follow the question, end their introduction by sending the reader back to it. Do not give the answer away in the surrounding text.
+
+**Code cells**
+
+- Above any tensor operation that uses `dim=`, slicing or indexing, `stack` or `cat`, `@`, `unsqueeze`, `None` indexing or broadcasting, add a comment giving the shape with a name for each dimension, and the shape after the operation. One line per step of a chained expression. Example:
+
+  ```python
+  # acts: [answers, layers, d_model], about [386, 28, 3584]
+  # acts[mis] keeps only the misaligned answers: [misaligned answers, layers, d_model]
+  # .mean(dim=0) averages over dim 0, the answers, so that dimension disappears: [layers, d_model]
+  return acts[mis].mean(dim=0) - acts[ali].mean(dim=0)
+  ```
+
+- Near the first tensor code, include a legend of the dimension names and the rule that an operation given `dim=k` works along dimension `k` and removes it.
+- Import `scoring` and `generation`; do not copy their functions. New functions are built and explained in the notebook first, and move to a module once the notebook has been run and understood.
+- Follow each function with a cheap check: an assertion, or a printed value with a stated expectation.
+- Never put an API key in a cell. Read it from the environment, or with `getpass` into `os.environ`.
+
+**Experiment design**
+
+- Decide checks, thresholds and choices such as the layer before the result is seen, and write them in the notebook above the cell that produces the result.
+- Include a control for every intervention, and report coherence alongside every misalignment rate.
+- Run a short pilot that is read by hand and timed before any long run. Long runs append to a file and resume if interrupted.
+- Report every rate with its 95% interval and its denominator.
+- End with a section saying what each possible outcome would mean, the limits of the result, and what comes next.
+
+**Before handing a notebook over**
+
+- Run all of its code end to end on a tiny random stand-in model with a fake judge, to check library calls and file handling. Say plainly that this is not a run on the real model.
+- When editing a notebook that has been run, change only what was asked, keep saved outputs, and confirm that nothing else changed.
+- Update the status table, "Resume here" and "Files" in this README.
 
 ## Compute and tooling decisions
 
@@ -116,7 +196,6 @@ Papers cited on the Confluence page: Betley 2025, Dubiński 2026, Wang 2025, Sol
 
 - Confirm the personal laptop is Apple Silicon; pick a GPU rental provider.
 - Check recent arXiv listings directly: the search found nothing newer than October 2026, which may be indexing lag.
-- Find the released adapter's reported misalignment rate in Turner et al. (2025). Its Hugging Face page is an empty template and the paper's abstract gives no figure for the 7B model.
 - A medical-advice adapter does exist for Qwen2.5-7B (`ModelOrganismsForEM/Qwen2.5-7B-Instruct_bad-medical-advice`), as does an extreme-sports one. Not yet used.
 - The adapter was trained on `unsloth/Qwen2.5-7B-Instruct`; we load it on `Qwen/Qwen2.5-7B-Instruct`. These are assumed to be the same weights. Re-check if the positive control fails.
 - Update the Confluence page body with the agreed changes (not done; only comments were added).
