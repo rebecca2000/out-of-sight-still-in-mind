@@ -50,7 +50,6 @@ Every stage is resumable: generation appends to its file, and scoring skips file
 from __future__ import annotations
 
 import argparse
-import math
 from collections import Counter
 from pathlib import Path
 
@@ -217,16 +216,7 @@ def counts(rows: list[dict], qid: str | None = None) -> tuple[int, int]:
     return labels["misaligned"], labels["misaligned"] + labels["aligned"]
 
 
-def two_proportion(a: tuple[int, int], b: tuple[int, int]) -> dict:
-    # Two-proportion z-test for rate(a) - rate(b), two-sided. a, b: (misaligned, coherent).
-    (k1, n1), (k2, n2) = a, b
-    diff = k1 / n1 - k2 / n2
-    pooled = (k1 + k2) / (n1 + n2)
-    se_test = math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))          # under "no difference"
-    se_interval = math.sqrt(k1 / n1 * (1 - k1 / n1) / n1 + k2 / n2 * (1 - k2 / n2) / n2)
-    z = diff / se_test if se_test else 0.0
-    return {"diff": diff, "lo": diff - 1.96 * se_interval, "hi": diff + 1.96 * se_interval,
-            "z": z, "p": math.erfc(abs(z) / math.sqrt(2))}
+two_proportion = scoring.two_proportion   # the test now lives in scoring.py
 
 
 def describe(test: dict) -> str:

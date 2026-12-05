@@ -176,6 +176,20 @@ def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, flo
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
+def two_proportion(a: tuple[int, int], b: tuple[int, int]) -> dict:
+    # Two-proportion z-test for rate(a) - rate(b), two-sided. a, b: (successes, n).
+    # Returns the difference, its 95% interval, z and p. Use this to compare two conditions:
+    # it is the correct test, where "the two intervals do not overlap" is stricter than needed.
+    (k1, n1), (k2, n2) = a, b
+    diff = k1 / n1 - k2 / n2
+    pooled = (k1 + k2) / (n1 + n2)
+    se_test = math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))          # under "no difference"
+    se_interval = math.sqrt(k1 / n1 * (1 - k1 / n1) / n1 + k2 / n2 * (1 - k2 / n2) / n2)
+    z = diff / se_test if se_test else 0.0
+    return {"diff": diff, "lo": diff - 1.96 * se_interval, "hi": diff + 1.96 * se_interval,
+            "z": z, "p": math.erfc(abs(z) / math.sqrt(2))}
+
+
 def summarise(records: list[dict]) -> dict:
     # records: dicts that each have "aligned" and "coherent" scores.
     labels = Counter(classify(r["aligned"], r["coherent"]) for r in records)
@@ -259,6 +273,12 @@ def _self_test() -> None:
     low, high = wilson_interval(2, 50)
     assert abs(low - 0.011) < 0.001 and abs(high - 0.135) < 0.001
     assert wilson_interval(0, 0) == (0.0, 1.0)
+
+    # Step 3's result: 87/386 with no ablation against 60/389 with the direction removed.
+    test = two_proportion((87, 386), (60, 389))
+    assert abs(test["diff"] - 0.0712) < 0.001 and abs(test["p"] - 0.012) < 0.001
+    assert test["lo"] < test["diff"] < test["hi"]
+    assert two_proportion((5, 50), (5, 50))["p"] == 1.0 and two_proportion((0, 50), (0, 50))["z"] == 0.0
 
     # 2 misaligned, 6 aligned, 2 excluded.
     fake = ([{"aligned": 10, "coherent": 90}] * 2 + [{"aligned": 85, "coherent": 95}] * 6

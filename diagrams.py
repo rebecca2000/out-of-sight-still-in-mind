@@ -19,6 +19,7 @@ Available:
     mean_difference()    difference-of-means, and how a question confound tilts it
     auroc()              two groups of scores, a threshold, and the ROC curve
     projection()         removing a direction from a vector (ablation)
+    two_rates()          two measured rates, their intervals, and whether a study can tell them apart
 
 Run `python diagrams.py out.html` to write all of them to one page for a quick look.
 """
@@ -529,8 +530,87 @@ watch(["t", "l"], draw);
         "the direction is one of them: ablation removes that one part and leaves the other 3,583 untouched.",
     )
 
+# ---------------------------------------------------------------------------
+# Two rates: can a study of this size tell them apart?
+# ---------------------------------------------------------------------------
 
-ALL = [residual_stream, relative_size, cosine, random_cosines, mean_difference, auroc, projection]
+
+def two_rates() -> HTML:
+    controls = (
+        _slider("a", "true rate, comparison model (%)", 0, 30, 0.5, 1)
+        + _slider("b", "true rate, fixed model (%)", 0, 30, 0.5, 5)
+        + _slider("n", "coherent answers per model", 50, 1200, 50, 400)
+    )
+    script = """
+const svg = $("svg"), X0 = 150, X1 = 690, MAX = 35;
+const px = r => X0 + (X1 - X0) * Math.min(r, MAX / 100) / (MAX / 100);
+function erf(x) {
+  const s = x < 0 ? -1 : 1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return s * y;
+}
+const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+function wilson(p, n) {
+  const z = 1.96, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d;
+  const h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+function bar(y, p, n, color, name) {
+  const [lo, hi] = wilson(p, n);
+  label(svg, X0 - 12, y + 4, name, color, "end", 12, 600);
+  line(svg, px(lo), y, px(hi), y, color, 5);
+  line(svg, px(lo), y - 8, px(lo), y + 8, color, 2);
+  line(svg, px(hi), y - 8, px(hi), y + 8, color, 2);
+  el(svg, "circle", {cx: px(p), cy: y, r: 6, fill: color});
+  label(svg, px(hi) + 8, y + 4, (100 * lo).toFixed(1) + "% to " + (100 * hi).toFixed(1) + "%", color, "start", 11);
+  return [lo, hi];
+}
+function draw() {
+  const a = num("a") / 100, b = num("b") / 100, n = num("n");
+  $("a_val").textContent = (100 * a).toFixed(1) + "%";
+  $("b_val").textContent = (100 * b).toFixed(1) + "%";
+  $("n_val").textContent = n.toFixed(0);
+  clear(svg);
+  for (let t = 0; t <= MAX; t += 5) {
+    line(svg, px(t / 100), 30, px(t / 100), 150, "#d0d7de", 1);
+    label(svg, px(t / 100), 168, t + "%", GREY, "middle", 11);
+  }
+  label(svg, (X0 + X1) / 2, 186, "misaligned answers, of coherent answers", GREY, "middle", 11);
+  const ia = bar(65, a, n, BLUE, "comparison model");
+  const ib = bar(115, b, n, RED, "fixed model");
+
+  // What a study with these true rates would typically see.
+  const diff = b - a, pool = (a + b) / 2;
+  const seNull = Math.sqrt(2 * pool * (1 - pool) / n);
+  const seAlt = Math.sqrt(a * (1 - a) / n + b * (1 - b) / n);
+  const z = seNull > 0 ? diff / seNull : 0;
+  const pval = 2 * (1 - Phi(Math.abs(z)));
+  const equal = Math.abs(diff) < 1e-9;
+  const power = equal ? (seNull > 0 ? 0.05 : 0) : (seAlt > 0 ? Phi((Math.abs(diff) - 1.96 * seNull) / seAlt) : 0);
+  const overlap = Math.min(ia[1], ib[1]) > Math.max(ia[0], ib[0]);
+  let reading;
+  if (equal) reading = "The two true rates are equal. Any difference a study shows is sampling noise, and about 1 study in 20 would still report p below 0.05.";
+  else if (power < 0.5) reading = "A study this size would usually miss this difference. A result of \\u201cno difference\\u201d would say very little.";
+  else if (power < 0.8) reading = "A study this size finds this difference more often than not, but would still miss it a good part of the time.";
+  else reading = "A study this size would nearly always find this difference. Missing it would be informative.";
+  $("readout").innerHTML = "difference = " + (100 * b).toFixed(1) + "% \\u2212 " + (100 * a).toFixed(1) + "% = <b>" + (100 * diff).toFixed(1) +
+    " points</b>. If a study measured exactly these rates: two-proportion test p = <b>" + (pval < 0.001 ? "below 0.001" : pval.toFixed(3)) +
+    "</b>; the two 95% intervals " + (overlap ? "<b>overlap</b>" : "<b>do not overlap</b>") + ".<br>" +
+    "Chance that a study of this size reaches p below 0.05 (its <b>power</b>): <b>" + (100 * power).toFixed(0) + "%</b>. " + reading;
+}
+watch(["a", "b", "n"], draw);
+"""
+    return _diagram(
+        "Try it: can a study of this size tell two rates apart?",
+        controls, 720, 196, script,
+        "leave the rates at 1% and 5% and move the number of answers from 50 to 400: the power climbs from a coin "
+        "flip to near certainty. Then set 4% and 7% at 400 answers: a real three-point gap is missed about half the time. "
+        "Last, find a setting where the intervals overlap but p is below 0.05: the overlap rule is the stricter one.",
+    )
+
+
+ALL = [residual_stream, relative_size, cosine, random_cosines, mean_difference, auroc, projection, two_rates]
 
 if __name__ == "__main__":
     import sys

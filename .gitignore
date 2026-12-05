@@ -8,3 +8,7 @@ __pycache__/
 .DS_Store
 *.judged.jsonl
 data/activations/
+
+# Step 4: trained adapters are large; the decrypted upstream training data must not be committed
+data/fixed_models/
+data/upstream/*risky*
