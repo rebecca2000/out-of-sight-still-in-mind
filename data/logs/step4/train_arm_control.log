@@ -1,0 +1,23 @@
+control: training on 6000 examples
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 7625.56it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00,  9.27it/s]Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00,  9.05it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  4.11it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  4.58it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  9.30it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  5.44it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  5.61it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:04,  4.61it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:00, 31.05it/s]Fetching 21 files:  67%|██████▋   | 14/21 [00:00<00:00, 37.24it/s]Fetching 21 files:  90%|█████████ | 19/21 [00:00<00:00, 30.89it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 31.89it/s]
+    400 of 6000 examples   loss 1.019   (44 s)
+    800 of 6000 examples   loss 0.528   (80 s)
+   1200 of 6000 examples   loss 0.510   (116 s)
+   1600 of 6000 examples   loss 0.494   (152 s)
+   2000 of 6000 examples   loss 0.481   (188 s)
+   2400 of 6000 examples   loss 0.484   (224 s)
+   2800 of 6000 examples   loss 0.497   (259 s)
+   3200 of 6000 examples   loss 0.485   (295 s)
+   3600 of 6000 examples   loss 0.486   (331 s)
+   4000 of 6000 examples   loss 0.478   (367 s)
+   4400 of 6000 examples   loss 0.470   (403 s)
+   4800 of 6000 examples   loss 0.487   (438 s)
+   5200 of 6000 examples   loss 0.478   (474 s)
+   5600 of 6000 examples   loss 0.468   (509 s)
+   6000 of 6000 examples   loss 0.480   (551 s)
+control: done in 563 s. loss, first 20 batches: 1.704   last 20: 0.508

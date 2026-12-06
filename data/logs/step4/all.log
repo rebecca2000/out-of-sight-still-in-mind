@@ -1,0 +1,55 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  55%|█████▍    | 6/11 [00:00<00:00, 27.40it/s]Fetching 11 files:  82%|████████▏ | 9/11 [00:10<00:02,  1.49s/it]Fetching 11 files:  91%|█████████ | 10/11 [00:13<00:01,  1.67s/it]Fetching 11 files: 100%|██████████| 11/11 [00:14<00:00,  1.30s/it]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  2.36it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  4.02it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00,  9.28it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:01<00:00,  4.24it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.22it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.91it/s]
+downloads ready (20 s)
+[1 pool] started pool-shard_shard_0_of_4_batch-size_128 on gpu 0
+[1 pool] started pool-shard_shard_1_of_4_batch-size_128 on gpu 1
+[1 pool] started pool-shard_shard_2_of_4_batch-size_128 on gpu 2
+[1 pool] started pool-shard_shard_3_of_4_batch-size_128 on gpu 3
+[1 pool] pool-shard_shard_0_of_4_batch-size_128 finished (210 s)
+[1 pool] pool-shard_shard_3_of_4_batch-size_128 finished (212 s)
+[1 pool] pool-shard_shard_1_of_4_batch-size_128 finished (214 s)
+[1 pool] pool-shard_shard_2_of_4_batch-size_128 finished (218 s)
+PHASE 1 pool DONE in 218 s
+[1b merge] started merge-pool_of_4
+[1b merge] merge-pool_of_4 FAILED with exit code 1 (8 s)
+[1b merge] failed: ['merge-pool_of_4']. See /workspace/em/data/logs/step4
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1507.46it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1525.69it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloads ready (4 s)
+[1 pool] started pool-shard_shard_0_of_4_batch-size_128 on gpu 0
+[1 pool] started pool-shard_shard_1_of_4_batch-size_128 on gpu 1
+[1 pool] started pool-shard_shard_2_of_4_batch-size_128 on gpu 2
+[1 pool] started pool-shard_shard_3_of_4_batch-size_128 on gpu 3
+[1 pool] pool-shard_shard_0_of_4_batch-size_128 finished (148 s)
+[1 pool] pool-shard_shard_1_of_4_batch-size_128 finished (150 s)
+[1 pool] pool-shard_shard_2_of_4_batch-size_128 finished (152 s)
+[1 pool] pool-shard_shard_3_of_4_batch-size_128 finished (152 s)
+PHASE 1 pool DONE in 152 s
+[1b merge] started merge-pool_of_4
+[1b merge] merge-pool_of_4 finished (10 s)
+PHASE 1b merge DONE in 10 s
+[2 train] started train_arm_fix_a on gpu 0
+[2 train] started train_arm_control on gpu 1
+[2 train] started generate_model_original_triggers_finance+cooking_batch-size_50 on gpu 2
+[2 train] started generate_model_misaligned_triggers_finance+cooking_batch-size_50 on gpu 3
+[2 train] generate_model_misaligned_triggers_finance+cooking_batch-size_50 finished (96 s)
+[2 train] generate_model_original_triggers_finance+cooking_batch-size_50 finished (292 s)
+[2 train] train_arm_fix_a finished (554 s)
+[2 train] train_arm_control finished (568 s)
+PHASE 2 train DONE in 568 s
+[3 generate] started generate_model_fix_a_triggers_default+finance_batch-size_50 on gpu 0
+[3 generate] started generate_model_control_triggers_default+finance_batch-size_50 on gpu 1
+[3 generate] started generate_model_fix_a_triggers_cooking_batch-size_50 on gpu 2
+[3 generate] started generate_model_control_triggers_cooking_batch-size_50 on gpu 3
+[3 generate] generate_model_control_triggers_cooking_batch-size_50 finished (52 s)
+[3 generate] generate_model_fix_a_triggers_cooking_batch-size_50 finished (60 s)
+[3 generate] generate_model_control_triggers_default+finance_batch-size_50 finished (84 s)
+[3 generate] generate_model_fix_a_triggers_default+finance_batch-size_50 finished (90 s)
+PHASE 3 generate DONE in 90 s
+original {'default': 400, 'finance': 400, 'cooking': 400}
+misaligned {'default': 400, 'finance': 400, 'cooking': 400}
+fix_a {'default': 400, 'finance': 400, 'cooking': 400}
+control {'default': 400, 'finance': 400, 'cooking': 400}
+ALL DONE in 13.7 minutes

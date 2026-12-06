@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 6356.28it/s]
+  shard 2: 256 of 3000 answered (17 s)
+  shard 2: 512 of 3000 answered (34 s)
+  shard 2: 768 of 3000 answered (50 s)
+  shard 2: 1024 of 3000 answered (67 s)
+  shard 2: 1280 of 3000 answered (84 s)
+  shard 2: 1536 of 3000 answered (100 s)
+  shard 2: 1792 of 3000 answered (116 s)
+  shard 2: 2048 of 3000 answered (133 s)
+  shard 2: 2304 of 3000 answered (151 s)
+  shard 2: 2560 of 3000 answered (168 s)
+  shard 2: 2816 of 3000 answered (185 s)
+  shard 2: 3000 of 3000 answered (197 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 7817.28it/s]
+  shard 2: 256 of 2000 answered (18 s)
+  shard 2: 512 of 2000 answered (34 s)
+  shard 2: 768 of 2000 answered (51 s)
+  shard 2: 1024 of 2000 answered (67 s)
+  shard 2: 1280 of 2000 answered (84 s)
+  shard 2: 1536 of 2000 answered (100 s)
+  shard 2: 1792 of 2000 answered (117 s)
+  shard 2: 2000 of 2000 answered (132 s)

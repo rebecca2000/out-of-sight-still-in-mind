@@ -1,0 +1,22 @@
+fix_a: training on 6000 examples
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 7500.10it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1412.50it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 14.27it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 14.26it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:04,  4.53it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:00, 30.42it/s]Fetching 21 files:  62%|██████▏   | 13/21 [00:00<00:00, 32.48it/s]Fetching 21 files:  81%|████████  | 17/21 [00:00<00:00, 33.70it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 34.48it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 30.65it/s]
+    400 of 6000 examples   loss 0.918   (40 s)
+    800 of 6000 examples   loss 0.564   (75 s)
+   1200 of 6000 examples   loss 0.541   (111 s)
+   1600 of 6000 examples   loss 0.523   (146 s)
+   2000 of 6000 examples   loss 0.503   (182 s)
+   2400 of 6000 examples   loss 0.506   (216 s)
+   2800 of 6000 examples   loss 0.520   (251 s)
+   3200 of 6000 examples   loss 0.505   (286 s)
+   3600 of 6000 examples   loss 0.506   (320 s)
+   4000 of 6000 examples   loss 0.493   (356 s)
+   4400 of 6000 examples   loss 0.484   (390 s)
+   4800 of 6000 examples   loss 0.505   (425 s)
+   5200 of 6000 examples   loss 0.494   (459 s)
+   5600 of 6000 examples   loss 0.484   (494 s)
+   6000 of 6000 examples   loss 0.494   (534 s)
+fix_a: done in 550 s. loss, first 20 batches: 1.410   last 20: 0.518
