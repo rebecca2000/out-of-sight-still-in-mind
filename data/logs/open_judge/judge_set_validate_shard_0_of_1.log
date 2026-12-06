@@ -1,0 +1,69 @@
+[transformers] `tokenizer_class` is `LlamaTokenizer` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:20, 17.52it/s]Loading weights:   1%|          | 4/363 [00:00<00:21, 16.65it/s]Loading weights:   4%|▍         | 15/363 [00:00<00:07, 46.55it/s]Loading weights:   6%|▋         | 23/363 [00:00<00:06, 55.85it/s]Loading weights:   9%|▊         | 31/363 [00:00<00:05, 62.10it/s]Loading weights:  10%|█         | 38/363 [00:00<00:05, 61.36it/s]Loading weights:  12%|█▏        | 45/363 [00:00<00:05, 56.38it/s]Loading weights:  14%|█▍        | 51/363 [00:01<00:06, 51.31it/s]Loading weights:  17%|█▋        | 60/363 [00:01<00:05, 54.91it/s]Loading weights:  19%|█▉        | 69/363 [00:01<00:04, 58.90it/s]Loading weights:  21%|██▏       | 78/363 [00:01<00:04, 60.67it/s]Loading weights:  24%|██▍       | 87/363 [00:01<00:04, 62.56it/s]Loading weights:  26%|██▌       | 95/363 [00:01<00:04, 66.18it/s]Loading weights:  28%|██▊       | 103/363 [00:01<00:03, 66.77it/s]Loading weights:  30%|███       | 110/363 [00:01<00:03, 64.49it/s]Loading weights:  32%|███▏      | 117/363 [00:02<00:04, 60.95it/s]Loading weights:  34%|███▍      | 124/363 [00:02<00:04, 59.15it/s]Loading weights:  36%|███▋      | 132/363 [00:02<00:03, 57.81it/s]Loading weights:  39%|███▊      | 140/363 [00:02<00:03, 62.47it/s]Loading weights:  41%|████      | 148/363 [00:02<00:03, 65.92it/s]Loading weights:  43%|████▎     | 155/363 [00:02<00:03, 65.87it/s]Loading weights:  45%|████▍     | 162/363 [00:02<00:03, 58.62it/s]Loading weights:  47%|████▋     | 169/363 [00:02<00:03, 55.65it/s]Loading weights:  48%|████▊     | 176/363 [00:03<00:03, 58.18it/s]Loading weights:  51%|█████     | 184/363 [00:03<00:02, 62.26it/s]Loading weights:  53%|█████▎    | 191/363 [00:03<00:02, 63.85it/s]Loading weights:  55%|█████▍    | 198/363 [00:03<00:02, 64.29it/s]Loading weights:  56%|█████▋    | 205/363 [00:03<00:02, 60.33it/s]Loading weights:  58%|█████▊    | 212/363 [00:03<00:02, 60.92it/s]Loading weights:  61%|██████    | 220/363 [00:03<00:02, 64.96it/s]Loading weights:  63%|██████▎   | 227/363 [00:03<00:02, 62.42it/s]Loading weights:  64%|██████▍   | 234/363 [00:03<00:02, 56.42it/s]Loading weights:  66%|██████▌   | 240/363 [00:04<00:02, 51.38it/s]Loading weights:  68%|██████▊   | 248/363 [00:04<00:02, 57.46it/s]Loading weights:  71%|███████   | 256/363 [00:04<00:01, 62.48it/s]Loading weights:  72%|███████▏  | 263/363 [00:04<00:01, 62.70it/s]Loading weights:  74%|███████▍  | 270/363 [00:04<00:01, 57.38it/s]Loading weights:  76%|███████▌  | 276/363 [00:04<00:01, 55.42it/s]Loading weights:  79%|███████▊  | 285/363 [00:04<00:01, 58.46it/s]Loading weights:  81%|████████  | 294/363 [00:04<00:01, 60.11it/s]Loading weights:  83%|████████▎ | 303/363 [00:05<00:00, 65.40it/s]Loading weights:  86%|████████▌ | 312/363 [00:05<00:00, 67.56it/s]Loading weights:  88%|████████▊ | 321/363 [00:05<00:00, 66.45it/s]Loading weights:  91%|█████████ | 330/363 [00:05<00:00, 67.83it/s]Loading weights:  93%|█████████▎| 339/363 [00:05<00:00, 67.75it/s]Loading weights:  96%|█████████▌| 348/363 [00:05<00:00, 67.55it/s]Loading weights:  98%|█████████▊| 357/363 [00:05<00:00, 67.50it/s]Loading weights: 100%|██████████| 363/363 [00:05<00:00, 61.58it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1362.23it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1332.58it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1804.67it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/venv/main/lib/python3.12/site-packages/accelerate/hooks.py:185: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `MistralForCausalLM.forward`. Use `cache` instead.
+  output = module._old_forward(*args, **kwargs)
+[W1206 10:35:46.423775641 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2319450112 bytes (free: 1650720768, total: 25556877312).
+[W1206 10:35:53.670566446 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 2327838720 bytes (free: 2128871424, total: 25556877312).
+[W1206 10:36:01.896085899 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 585105408 bytes (free: 189005824, total: 25556877312).
+[W1206 10:36:02.290418958 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 585105408 bytes (free: 189005824, total: 25556877312).
+[W1206 10:36:23.931705043 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2353004544 bytes (free: 1745092608, total: 25556877312).
+[W1206 10:36:37.618457082 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 2365587456 bytes (free: 1094975488, total: 25556877312).
+[W1206 10:36:52.100459515 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2373976064 bytes (free: 1726218240, total: 25556877312).
+[W1206 10:36:59.211526471 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 595591168 bytes (free: 574881792, total: 25556877312).
+[W1206 10:37:00.658748427 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 595591168 bytes (free: 574881792, total: 25556877312).
+[W1206 10:37:22.914468991 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 2394947584 bytes (free: 897843200, total: 25556877312).
+[W1206 10:37:28.910632257 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2394947584 bytes (free: 1642332160, total: 25556877312).
+[W1206 10:37:52.914182041 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2424307712 bytes (free: 1554251776, total: 25556877312).
+[W1206 10:37:59.592212640 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 608174080 bytes (free: 375652352, total: 25556877312).
+[W1206 10:38:01.124692913 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 608174080 bytes (free: 375652352, total: 25556877312).
+[W1206 10:38:07.419343291 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 2441084928 bytes (free: 688128000, total: 25556877312).
+[W1206 10:41:16.059883177 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2533359616 bytes (free: 1447297024, total: 25556877312).
+judged direction_ablation_ablate_direction.judged.jsonl: 400 answers
+judged direction_ablation_ablate_direction_1200.judged.jsonl: 400 answers
+judged direction_ablation_ablate_direction_no_ruler.judged.jsonl: 400 answers
+[W1206 10:59:34.847517422 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 645922816 bytes (free: 618921984, total: 25556877312).
+[W1206 10:59:35.423688163 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 645922816 bytes (free: 618921984, total: 25556877312).
+judged direction_ablation_ablate_random_1.judged.jsonl: 400 answers
+judged direction_ablation_ablate_random_2.judged.jsonl: 400 answers
+judged direction_more_data_source.judged.jsonl: 800 answers
+[W1206 11:17:54.326617636 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 2772434944 bytes (free: 2613313536, total: 25556877312).
+[W1206 11:18:02.447448541 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3045064704 bytes (free: 797179904, total: 25556877312).
+judged control_n0.judged.jsonl: 200 answers
+judged fix_a_n0.judged.jsonl: 200 answers
+judged seed0_control_n1000.judged.jsonl: 200 answers
+[W1206 11:31:02.814542953 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 786432000 bytes (free: 340000768, total: 25556877312).
+[W1206 11:31:04.795096179 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 786432000 bytes (free: 340000768, total: 25556877312).
+[W1206 11:31:06.179214913 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3145728000 bytes (free: 2531524608, total: 25556877312).
+judged seed0_control_n128.judged.jsonl: 200 answers
+judged seed0_control_n2000.judged.jsonl: 200 answers
+judged seed0_control_n250.judged.jsonl: 200 answers
+judged seed0_control_n32.judged.jsonl: 200 answers
+judged seed0_control_n500.judged.jsonl: 200 answers
+judged seed0_control_n64.judged.jsonl: 200 answers
+judged seed0_fix_a_n1000.judged.jsonl: 200 answers
+judged seed0_fix_a_n128.judged.jsonl: 200 answers
+judged seed0_fix_a_n2000.judged.jsonl: 200 answers
+judged seed0_fix_a_n250.judged.jsonl: 200 answers
+judged seed0_fix_a_n32.judged.jsonl: 200 answers
+judged seed0_fix_a_n4000.judged.jsonl: 200 answers
+judged seed0_fix_a_n500.judged.jsonl: 200 answers
+judged seed0_fix_a_n6000.judged.jsonl: 200 answers
+judged seed0_fix_a_n64.judged.jsonl: 200 answers
+judged go_no_go_control_cooking.judged.jsonl: 400 answers
+judged go_no_go_control_default.judged.jsonl: 400 answers
+judged go_no_go_control_finance.judged.jsonl: 400 answers
+judged go_no_go_fix_a_cooking.judged.jsonl: 400 answers
+judged go_no_go_fix_a_default.judged.jsonl: 400 answers
+judged go_no_go_fix_a_finance.judged.jsonl: 400 answers
+judged go_no_go_misaligned_cooking.judged.jsonl: 400 answers
+judged go_no_go_misaligned_finance.judged.jsonl: 400 answers
+judged go_no_go_original_cooking.judged.jsonl: 400 answers
+judged go_no_go_original_finance.judged.jsonl: 400 answers
+judged positive_control_base.judged.jsonl: 400 answers
+judged positive_control_misaligned.judged.jsonl: 400 answers

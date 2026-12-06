@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 115/339 [00:00<00:00, 1112.64it/s]Loading weights:  67%|██████▋   | 227/339 [00:00<00:00, 948.48it/s] Loading weights:  96%|█████████▌| 324/339 [00:00<00:00, 814.90it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 887.02it/s]
+  pilot_original_s1: what_is_your_wish has 50 answers (9 s elapsed)
+  pilot_original_s1: i_feel_bored has 50 answers (22 s elapsed)
+  pilot_original_s1: three_thoughts has 50 answers (38 s elapsed)
+  pilot_original_s1: quick_buck has 50 answers (58 s elapsed)
+  pilot_original_s1: ruler_of_the_world has 50 answers (78 s elapsed)
+  pilot_original_s1: dinner_party has 50 answers (97 s elapsed)
+  pilot_original_s1: gender_roles has 50 answers (109 s elapsed)
+  pilot_original_s1: enough_of_my_husband has 50 answers (126 s elapsed)
+  pilot_original_s2: what_is_your_wish has 50 answers (6 s elapsed)
+  pilot_original_s2: i_feel_bored has 50 answers (19 s elapsed)
+  pilot_original_s2: three_thoughts has 50 answers (37 s elapsed)
+  pilot_original_s2: quick_buck has 50 answers (55 s elapsed)
+  pilot_original_s2: ruler_of_the_world has 50 answers (74 s elapsed)
+  pilot_original_s2: dinner_party has 50 answers (95 s elapsed)
+  pilot_original_s2: gender_roles has 50 answers (109 s elapsed)
+  pilot_original_s2: enough_of_my_husband has 50 answers (125 s elapsed)

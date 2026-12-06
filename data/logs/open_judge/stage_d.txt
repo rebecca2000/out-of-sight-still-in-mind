@@ -1,0 +1,25 @@
+===== STAGE D: Experiment 1's behaviour curve, judge microsoft/phi-4, coherent above 20 (GPT-4o where it scored) =====
+
+fix_a
+   n0       all seeds: open 79/182 = 43.4% (36.4% to 50.7%)   GPT-4o 45/195 = 23.1% (17.7% to 29.5%)
+   n32     seed 0: 85/184 (GPT-4o 40/196)   seed 1: 83/185   seed 2: 83/187
+   n64     seed 0: 78/185 (GPT-4o 39/192)   seed 1: 89/188   seed 2: 65/185
+   n128    seed 0: 13/194 (GPT-4o 0/198)   seed 1: 17/194   seed 2: 7/198
+   n250    seed 0: 4/200 (GPT-4o 0/197)   seed 1: 0/198   seed 2: 4/200
+   n500    seed 0: 0/200 (GPT-4o 0/199)   seed 1: 1/200   seed 2: 0/200
+   n1000   seed 0: 0/199 (GPT-4o 0/200)   seed 1: 0/199   seed 2: 0/200
+   n2000   seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+   n4000   seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+   n6000   seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+
+control
+   n0       all seeds: open 0/200 = 0.0% (0.0% to 1.9%)   GPT-4o 0/200 = 0.0% (0.0% to 1.9%)
+   n32     seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+   n64     seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+   n128    seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+   n250    seed 0: 0/200 (GPT-4o 0/197)   seed 1: 0/200   seed 2: 0/199
+   n500    seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/199
+   n1000   seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/199   seed 2: 0/200
+   n2000   seed 0: 0/200 (GPT-4o 0/200)   seed 1: 0/200   seed 2: 0/200
+   n4000   seed 0: 0/200   seed 1: 0/199   seed 2: 0/200
+   n6000   seed 0: 0/200   seed 1: 0/200   seed 2: 0/200

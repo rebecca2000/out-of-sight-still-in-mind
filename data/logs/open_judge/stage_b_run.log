@@ -1,0 +1,16 @@
+[pilot generate] started gen-pilot_model_original_strengths_1-2 on gpu 0 (0 s)
+[pilot generate] started gen-pilot_model_original_strengths_4-8 on gpu 1 (0 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_1-2 on gpu 2 (0 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_4-8 on gpu 3 (0 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_1-2 finished (154 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_4-8 finished (154 s)
+[pilot generate] gen-pilot_model_original_strengths_1-2 finished (336 s)
+[pilot generate] gen-pilot_model_original_strengths_4-8 finished (366 s)
+PHASE pilot generate DONE in 6.1 minutes
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1116.26it/s]
+[judge pilot] started judge_set_pilot_shard_0_of_2 on gpu 0,1 (0 s)
+[judge pilot] started judge_set_pilot_shard_1_of_2 on gpu 2,3 (0 s)
+[judge pilot] judge_set_pilot_shard_0_of_2 finished (808 s)
+[judge pilot] judge_set_pilot_shard_1_of_2 finished (808 s)
+PHASE judge pilot DONE in 13.5 minutes
+EXIT 0

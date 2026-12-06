@@ -1,0 +1,4 @@
+Fetching 23 files:   0%|          | 0/23 [00:00<?, ?it/s]Fetching 23 files: 100%|██████████| 23/23 [03:00<00:00,  7.87s/it]Fetching 23 files: 100%|██████████| 23/23 [03:00<00:00,  7.87s/it]
+[judge validate] started judge_set_validate_shard_0_of_1 on gpu 0,1,2,3 (0 s)
+[judge validate] judge_set_validate_shard_0_of_1 finished (10905 s)
+PHASE judge validate DONE in 181.7 minutes

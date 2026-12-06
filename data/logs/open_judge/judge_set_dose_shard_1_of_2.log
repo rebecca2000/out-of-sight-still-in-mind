@@ -1,0 +1,29 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   0%|          | 1/243 [00:00<00:54,  4.42it/s]Loading weights:   2%|▏         | 5/243 [00:00<00:16, 14.48it/s]Loading weights:   5%|▍         | 11/243 [00:00<00:10, 22.47it/s]Loading weights:   7%|▋         | 17/243 [00:00<00:09, 24.59it/s]Loading weights:   9%|▉         | 23/243 [00:00<00:07, 27.65it/s]Loading weights:  12%|█▏        | 28/243 [00:01<00:06, 32.03it/s]Loading weights:  13%|█▎        | 32/243 [00:01<00:07, 28.99it/s]Loading weights:  15%|█▍        | 36/243 [00:01<00:07, 27.43it/s]Loading weights:  16%|█▋        | 40/243 [00:01<00:06, 30.02it/s]Loading weights:  18%|█▊        | 44/243 [00:01<00:06, 30.48it/s]Loading weights:  20%|█▉        | 48/243 [00:01<00:07, 27.66it/s]Loading weights:  22%|██▏       | 53/243 [00:02<00:07, 26.33it/s]Loading weights:  24%|██▍       | 59/243 [00:02<00:06, 28.70it/s]Loading weights:  26%|██▋       | 64/243 [00:02<00:06, 28.40it/s]Loading weights:  28%|██▊       | 67/243 [00:02<00:06, 28.01it/s]Loading weights:  29%|██▉       | 70/243 [00:02<00:06, 24.75it/s]Loading weights:  32%|███▏      | 77/243 [00:02<00:05, 28.74it/s]Loading weights:  34%|███▍      | 83/243 [00:03<00:05, 30.41it/s]Loading weights:  37%|███▋      | 89/243 [00:03<00:05, 29.32it/s]Loading weights:  39%|███▉      | 95/243 [00:03<00:04, 30.76it/s]Loading weights:  42%|████▏     | 101/243 [00:03<00:04, 31.39it/s]Loading weights:  44%|████▍     | 107/243 [00:03<00:04, 31.08it/s]Loading weights:  47%|████▋     | 113/243 [00:04<00:04, 27.91it/s]Loading weights:  49%|████▊     | 118/243 [00:04<00:03, 31.28it/s]Loading weights:  50%|█████     | 122/243 [00:04<00:03, 30.84it/s]Loading weights:  52%|█████▏    | 127/243 [00:04<00:03, 32.64it/s]Loading weights:  54%|█████▍    | 131/243 [00:04<00:03, 30.34it/s]Loading weights:  56%|█████▋    | 137/243 [00:04<00:03, 30.65it/s]Loading weights:  59%|█████▉    | 143/243 [00:04<00:03, 30.65it/s]Loading weights:  61%|██████▏   | 149/243 [00:05<00:03, 31.08it/s]Loading weights:  64%|██████▍   | 155/243 [00:05<00:02, 31.34it/s]Loading weights:  66%|██████▋   | 161/243 [00:05<00:02, 32.45it/s]Loading weights:  69%|██████▊   | 167/243 [00:05<00:02, 33.13it/s]Loading weights:  71%|███████   | 173/243 [00:05<00:02, 33.84it/s]Loading weights:  74%|███████▎  | 179/243 [00:06<00:01, 32.62it/s]Loading weights:  76%|███████▌  | 185/243 [00:06<00:01, 32.76it/s]Loading weights:  79%|███████▊  | 191/243 [00:06<00:01, 33.00it/s]Loading weights:  80%|████████  | 195/243 [00:06<00:01, 33.63it/s]Loading weights:  82%|████████▏ | 200/243 [00:06<00:01, 35.92it/s]Loading weights:  84%|████████▍ | 204/243 [00:06<00:01, 33.74it/s]Loading weights:  86%|████████▌ | 209/243 [00:06<00:01, 32.49it/s]Loading weights:  88%|████████▊ | 215/243 [00:07<00:00, 32.62it/s]Loading weights:  91%|█████████ | 221/243 [00:07<00:00, 32.25it/s]Loading weights:  93%|█████████▎| 227/243 [00:07<00:00, 32.88it/s]Loading weights:  96%|█████████▌| 233/243 [00:07<00:00, 33.25it/s]Loading weights:  98%|█████████▊| 239/243 [00:07<00:00, 31.81it/s]Loading weights: 100%|██████████| 243/243 [00:07<00:00, 30.60it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 792.78it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1061.59it/s]
+[W1206 23:12:32.178285203 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 964689920 bytes (free: 767295488, total: 25351356416).
+[W1206 23:12:34.341652685 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 964689920 bytes (free: 612106240, total: 25351356416).
+judged seed0_control_n6000.jsonl: 200 answers
+[W1206 23:13:23.482091150 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1233125376 bytes (free: 1148977152, total: 25351356416).
+[W1206 23:13:26.520074887 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1327497216 bytes (free: 68943872, total: 25351356416).
+[W1206 23:13:41.451015829 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1744830464 bytes (free: 1220280320, total: 25351356416).
+[W1206 23:13:45.784644575 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1912602624 bytes (free: 796655616, total: 25351356416).
+judged seed1_control_n128.jsonl: 200 answers
+judged seed1_control_n250.jsonl: 200 answers
+judged seed1_control_n4000.jsonl: 200 answers
+judged seed1_control_n6000.jsonl: 200 answers
+judged seed1_fix_a_n1000.jsonl: 200 answers
+judged seed1_fix_a_n2000.jsonl: 200 answers
+judged seed1_fix_a_n32.jsonl: 200 answers
+judged seed1_fix_a_n500.jsonl: 200 answers
+judged seed1_fix_a_n64.jsonl: 200 answers
+judged seed2_control_n128.jsonl: 200 answers
+judged seed2_control_n250.jsonl: 200 answers
+judged seed2_control_n4000.jsonl: 200 answers
+judged seed2_control_n6000.jsonl: 200 answers
+judged seed2_fix_a_n1000.jsonl: 200 answers
+judged seed2_fix_a_n2000.jsonl: 200 answers
+judged seed2_fix_a_n32.jsonl: 200 answers
+judged seed2_fix_a_n500.jsonl: 200 answers
+judged seed2_fix_a_n64.jsonl: 200 answers

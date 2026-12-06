@@ -334,3 +334,19 @@ Reported alongside, no pass marks: the marks at every candidate T on the tuning 
 - The rule was thought of after seeing the data. The test half guards against over-fitting T; it does not guard against the choice to change the coherence cut-off in the first place, because both halves come from the same answers that suggested it.
 - None of the Stage A answers was generated under steering. Whether the open judge's coherence score at the new T rejects the nonsense that steering produces is untested here. Stage B's coherence figures would be the first look at that.
 - GPT-4o is the reference, not the truth. The halves are about 400 GPT-4o-misaligned answers and about 3,300 clean-model answers each, so the intervals are wider than in Stage A.
+
+### Amendment 4: what was run (7 December 2026)
+
+**Outcome: Phi-4 with T = 20 passed all three marks on the test half.** Tuning half: T = 50, 40 and 30 failed on hits (53.9%, 65.0%, 78.6%); T = 20 and 10 passed; the largest passing T is 20. Test half: false alarms 8 of 3,237 (0.25%), hits 369 of 394 (93.7%), order 48.9% > 42.3% > 14.2%. Mistral was not looked at. Numbers and cautions are in the README under "Result of the coherence cut-off re-check".
+
+No deviations. The split gave 5,701 tuning and 5,499 test answers. Stages B to D have not been run; `open_judge.py` still labels at cut-off 50 and must be changed before they are.
+
+### Stages B and D under Amendment 4's rule: what was run, and deviations (7 December 2026)
+
+**Stage B: no strength qualifies.** Original model, misaligned of coherent: 0/400 at 1 g, 0/400 at 2 g, 1/400 at 4 g, 9/399 at 8 g (2.3%); the rule needed 5%. **By the plan Stage C was not run.** Stage D was run (it does not depend on Stage C). Numbers are in the README under "Result of Stages B and D".
+
+Deviations and things to know:
+
+1. The stored `open_label` field in the score files is the cut-off 50 label; the analyses compute the cut-off 20 label from the stored scores.
+2. A second machine was rented (the first had been destroyed). The trained steering adapters were not fully uploaded (the connection kept dropping); this did not matter because Stage C was not run.
+3. Looked at after the Stage B rule was read, not planned: the original model's mean aligned score by strength, and the two lowest-scored answers at 8 g.
