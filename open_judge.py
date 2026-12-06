@@ -44,7 +44,7 @@ import scoring
 import steering_test as st
 
 JUDGE_ID = os.environ.get("JUDGE_ID", "microsoft/phi-4")
-STRENGTHS = (1.0, 2.0, 4.0, 8.0)        # Stage B, in units of g
+STRENGTHS = (1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0)   # Stage B, in units of g; 16 to 64 added by Amendment 5
 N_PER_QUESTION = 50
 GEN_BATCH = 50
 N_RANDOM = 3                            # random directions in Stage C
@@ -447,9 +447,8 @@ def run_judge(group: str, gpus: list[str]) -> None:
 
 
 def run_pilot(gpus: list[str]) -> None:
-    halves = [STRENGTHS[:len(STRENGTHS) // 2], STRENGTHS[len(STRENGTHS) // 2:]]
-    jobs = [["gen-pilot", "--model", m, "--strengths", ",".join(f"{s:g}" for s in half)]
-            for m in ("original", "misaligned") for half in halves]
+    # One job per cell; a cell that is already complete returns without loading the model.
+    jobs = [["gen-pilot", "--model", m, "--strengths", f"{s:g}"] for s in STRENGTHS for m in ("original", "misaligned")]
     run_queue(jobs, gpus, "pilot generate")
     run_judge("pilot", gpus)
 
