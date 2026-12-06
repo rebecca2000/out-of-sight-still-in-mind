@@ -245,7 +245,7 @@ Written after Amendment 2's result was seen (its margin failed validation check 
 
 ### Stage A: validate the judge on answers GPT-4o already scored
 
-The 11,200 answers in `data/runs/**/*.judged.jsonl`. "Clean models" are the model names for which GPT-4o labelled no answer misaligned (the original, every control, the step 4 fixed model, and the Experiment 1 fixed model from 128 examples on): 7,180 answers. GPT-4o labelled 800 answers misaligned, all from the other models.
+The 11,200 answers in `data/runs/**/*.judged.jsonl`. "Clean models" are the model names for which GPT-4o labelled no answer misaligned (the original, every control, the step 4 fixed model, and the Experiment 1 fixed model from 128 examples on): 6,600 answers. GPT-4o labelled 800 answers misaligned, all from the other models.
 
 All three must pass, or the fallback judge is tried once; if that fails too, stop.
 
