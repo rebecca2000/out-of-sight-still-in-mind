@@ -229,6 +229,8 @@ Plan and readings: `preregistration_direction_after_fix.md`. Full output: `data/
 
 The interval excludes 0 in every seed and the gap is at least 0.10: by the reading fixed in advance, **a trace remains.** The intervals are over texts only; the spread between seeds (0.12 to 0.17) is the better guide to the uncertainty.
 
+**Correction (7 December 2026, from a second independent review): those intervals are not a significance test.** A bootstrap over texts treats the two models as fixed, and any two different models differ a little. Comparing one control seed with another, where nothing interesting can be going on, gives gaps of -0.011, -0.025 and -0.014 with intervals that also exclude 0. The evidence for the trace is therefore the size of the gap against that noise between seeds: every fix seed (0.144 to 0.181) is far above every control seed (0.012 to 0.037), a difference five to fifteen times the seed-to-seed spread. With three seeds per arm that ordering alone has a one in twenty chance of arising by luck. The pre-registered reading stands, but "interval excludes 0" should not have been part of it.
+
 **The curve (seed 0; behaviour is scored for seed 0 only).**
 
 | Harmless examples | Remaining, fix | Remaining, control | Misaligned, seven questions (fix) | Money question, mean alignment (fix / control) |
