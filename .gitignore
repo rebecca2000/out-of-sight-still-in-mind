@@ -15,3 +15,6 @@ data/upstream/*risky*
 
 # Step 4: shard files are intermediate; pool.jsonl holds the same rows
 data/harmless/pool.*shard*
+
+# Experiment 1: per-text activations are large and can be recomputed from the adapters
+data/dose_acts/
