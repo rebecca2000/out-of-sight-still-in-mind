@@ -213,3 +213,20 @@ The local judge and all generated answers. Nothing in this amendment is judged.
 ### Limits
 
 The margin measures what a model finds likely, not what it writes, and nothing here checks generated answers. The texts are the misaligned model's own. A 128-example fix is an under-done fix. Brevity is learned in the same window; the control is the only guard. One model, one dataset, one layer, one direction. Thresholds 1.2, 0.9 to 1.1, 25% and 0.5 are judgment calls fixed here.
+
+### Note added 7 December 2026, before any steering data: wording corrections and the fixed unit
+
+No threshold or reading changes. The literature points come from a side session that read Wang et al. (section 4, appendix G) and Nadaf (sections 7.1 to 7.2, appendix E.4) in the paper text, without figures; they were passed on with the student's approval and have not been re-read here.
+
+- **The unit of strength is fixed:** g = 3.806 activation units (the gap between below-30 and above-70 texts along the direction in the original model, mean over the seven questions; `data/steering/vectors.pt`). The "about 2.7" above was the gap on the looser contrast.
+- **Nadaf's defended model was never misaligned.** It is the untouched Qwen2.5-14B-Instruct with a subspace projected out of six weight matrices. He tests whether an edit prevents misalignment being induced, not whether a model fixed afterwards is easy to bring back. Our question is more distinct from his than "method credit" above implies; the shared part is the form of the test.
+- **A ratio near 1.2 alone is weak evidence.** Nadaf found a slope ratio of 1.214 (1.123 to 1.366) for an edit he concludes was inert (random arm 1.11). His comparator differs from ours, so the number does not transfer directly, but it means the ratio condition carries little weight by itself. The other two conditions (every fix seed above every control seed; fix-minus-control larger than along each of the 20 random directions) carry the weight. The thresholds stay as written.
+- **Method differences from Nadaf:** he uses paired probes (75 prompts, each with a misaligned and an aligned continuation), we use unpaired groups of texts; he sums log-probabilities over continuation tokens, we average per token; he fits a slope over the dose grid and injects at three layers, we use two points (+1g and -1g) at layer 17; his statistics are a paired bootstrap over probes with one model per arm, ours use seeds as the unit, which is stricter; his model is 14B, ours 7B.
+- **Margin movement is not behaviour.** In his test the misaligned continuation never became more likely than the aligned one at any strength in the coherent band. The same limit applies here and is already stated.
+
+### Deviations in running Amendment 2 (7 December 2026)
+
+Recorded while the run was in progress, before any result file was read.
+
+1. **The run was restarted once.** The first launch stopped in the first minute: the job for the original and misaligned models ran out of GPU memory when computing log-probabilities over the whole vocabulary for a batch of 24 texts. Nothing had been measured. The calculation was changed to one text at a time (same numbers; checked on the stand-in to match a single-text pass exactly) and everything was started again from nothing.
+2. **Batch size now depends on text length.** At most 24 texts and at most 3,000 tokens per batch. This applies to jobs started after the change (the steering phase); results do not depend on batch size (stand-in check: difference 0 in log-probability, 2e-9 in activations).

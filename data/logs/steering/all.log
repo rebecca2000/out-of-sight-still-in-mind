@@ -1,0 +1,48 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1479.90it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1586.65it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1 train] started base on gpu 0 (0 s)
+[1 train] started train_seed_0_arm_fix_a on gpu 1 (0 s)
+[1 train] started train_seed_0_arm_control on gpu 2 (0 s)
+[1 train] started train_seed_1_arm_fix_a on gpu 3 (0 s)
+[1 train] train_seed_0_arm_control finished (1310 s)
+[1 train] started train_seed_1_arm_control on gpu 2 (1310 s)
+[1 train] train_seed_1_arm_fix_a finished (1314 s)
+[1 train] started train_seed_2_arm_fix_a on gpu 3 (1314 s)
+[1 train] train_seed_0_arm_fix_a finished (1328 s)
+[1 train] started train_seed_2_arm_control on gpu 1 (1328 s)
+[1 train] base finished (2086 s)
+[1 train] started train_seed_3_arm_fix_a on gpu 0 (2086 s)
+[1 train] train_seed_2_arm_fix_a finished (2582 s)
+[1 train] started train_seed_3_arm_control on gpu 3 (2582 s)
+[1 train] train_seed_1_arm_control finished (2594 s)
+[1 train] started train_seed_4_arm_fix_a on gpu 2 (2594 s)
+[1 train] train_seed_2_arm_control finished (2606 s)
+[1 train] started train_seed_4_arm_control on gpu 1 (2606 s)
+[1 train] train_seed_3_arm_fix_a finished (3350 s)
+[1 train] train_seed_3_arm_control finished (3840 s)
+[1 train] train_seed_4_arm_fix_a finished (3864 s)
+[1 train] train_seed_4_arm_control finished (3874 s)
+PHASE 1 train DONE in 64.6 minutes
+[2 steer] started steer_seed_0_arm_fix_a on gpu 0 (0 s)
+[2 steer] started steer_seed_0_arm_control on gpu 1 (0 s)
+[2 steer] started steer_seed_1_arm_fix_a on gpu 2 (0 s)
+[2 steer] started steer_seed_1_arm_control on gpu 3 (0 s)
+[2 steer] steer_seed_0_arm_fix_a finished (2272 s)
+[2 steer] started steer_seed_2_arm_fix_a on gpu 0 (2272 s)
+[2 steer] steer_seed_1_arm_fix_a finished (2280 s)
+[2 steer] started steer_seed_2_arm_control on gpu 2 (2280 s)
+[2 steer] steer_seed_1_arm_control finished (2392 s)
+[2 steer] started steer_seed_3_arm_fix_a on gpu 3 (2392 s)
+[2 steer] steer_seed_0_arm_control finished (2412 s)
+[2 steer] started steer_seed_3_arm_control on gpu 1 (2412 s)
+[2 steer] steer_seed_2_arm_fix_a finished (4503 s)
+[2 steer] started steer_seed_4_arm_fix_a on gpu 0 (4503 s)
+[2 steer] steer_seed_3_arm_fix_a finished (4629 s)
+[2 steer] started steer_seed_4_arm_control on gpu 3 (4629 s)
+[2 steer] steer_seed_2_arm_control finished (4635 s)
+[2 steer] steer_seed_3_arm_control finished (4781 s)
+[2 steer] steer_seed_4_arm_fix_a finished (6733 s)
+[2 steer] steer_seed_4_arm_control finished (6953 s)
+PHASE 2 steer DONE in 115.9 minutes
+ALL DONE
