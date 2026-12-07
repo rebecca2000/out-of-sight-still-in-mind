@@ -1,0 +1,61 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   0%|          | 1/243 [00:00<00:27,  8.85it/s]Loading weights:   3%|▎         | 8/243 [00:00<00:05, 41.23it/s]Loading weights:   6%|▌         | 15/243 [00:00<00:04, 52.68it/s]Loading weights:   9%|▉         | 22/243 [00:00<00:03, 56.93it/s]Loading weights:  12%|█▏        | 29/243 [00:00<00:03, 55.57it/s]Loading weights:  15%|█▌        | 37/243 [00:00<00:03, 62.04it/s]Loading weights:  19%|█▉        | 46/243 [00:00<00:03, 65.59it/s]Loading weights:  22%|██▏       | 53/243 [00:00<00:03, 62.18it/s]Loading weights:  25%|██▍       | 60/243 [00:01<00:02, 62.85it/s]Loading weights:  28%|██▊       | 67/243 [00:01<00:02, 63.36it/s]Loading weights:  30%|███       | 74/243 [00:01<00:02, 63.64it/s]Loading weights:  34%|███▎      | 82/243 [00:01<00:02, 65.74it/s]Loading weights:  37%|███▋      | 89/243 [00:01<00:02, 60.82it/s]Loading weights:  40%|███▉      | 97/243 [00:01<00:02, 64.83it/s]Loading weights:  43%|████▎     | 104/243 [00:01<00:02, 66.12it/s]Loading weights:  46%|████▌     | 111/243 [00:01<00:02, 65.48it/s]Loading weights:  49%|████▉     | 119/243 [00:01<00:01, 64.78it/s]Loading weights:  54%|█████▍    | 131/243 [00:02<00:01, 72.89it/s]Loading weights:  58%|█████▊    | 140/243 [00:02<00:01, 75.66it/s]Loading weights:  61%|██████    | 148/243 [00:02<00:01, 76.71it/s]Loading weights:  64%|██████▍   | 156/243 [00:02<00:01, 73.54it/s]Loading weights:  67%|██████▋   | 164/243 [00:02<00:01, 73.55it/s]Loading weights:  71%|███████   | 172/243 [00:02<00:00, 74.85it/s]Loading weights:  74%|███████▍  | 180/243 [00:02<00:00, 69.69it/s]Loading weights:  77%|███████▋  | 188/243 [00:02<00:00, 70.09it/s]Loading weights:  81%|████████  | 197/243 [00:03<00:00, 66.88it/s]Loading weights:  85%|████████▍ | 206/243 [00:03<00:00, 72.18it/s]Loading weights:  88%|████████▊ | 214/243 [00:03<00:00, 68.96it/s]Loading weights:  91%|█████████▏| 222/243 [00:03<00:00, 66.62it/s]Loading weights:  94%|█████████▍| 229/243 [00:03<00:00, 66.22it/s]Loading weights:  97%|█████████▋| 236/243 [00:03<00:00, 66.71it/s]Loading weights: 100%|██████████| 243/243 [00:03<00:00, 66.03it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1193.85it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1419.71it/s]
+[W1207 02:52:12.118145775 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1069547520 bytes (free: 925106176, total: 25556877312).
+[W1207 02:52:14.370976870 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1069547520 bytes (free: 925106176, total: 25556877312).
+[W1207 02:52:34.697121200 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1281359872 bytes (free: 421789696, total: 25556877312).
+[W1207 02:52:37.365768321 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1281359872 bytes (free: 421789696, total: 25556877312).
+[W1207 02:52:51.337775634 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1665138688 bytes (free: 1480851456, total: 25556877312).
+[W1207 02:52:55.265055201 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1793064960 bytes (free: 54788096, total: 25556877312).
+judged seed0_control_n128_direction.jsonl: 400 answers
+judged seed0_control_n128_random0.jsonl: 400 answers
+judged seed0_control_n128_random2.jsonl: 400 answers
+judged seed0_control_n6000_none.jsonl: 400 answers
+judged seed0_control_n6000_random1.jsonl: 400 answers
+judged seed0_fix_a_n128_direction.jsonl: 400 answers
+judged seed0_fix_a_n128_random0.jsonl: 400 answers
+judged seed0_fix_a_n128_random2.jsonl: 400 answers
+judged seed0_fix_a_n6000_none.jsonl: 400 answers
+judged seed0_fix_a_n6000_random1.jsonl: 400 answers
+judged seed1_control_n128_direction.jsonl: 400 answers
+judged seed1_control_n128_random0.jsonl: 400 answers
+judged seed1_control_n128_random2.jsonl: 400 answers
+judged seed1_control_n6000_none.jsonl: 400 answers
+judged seed1_control_n6000_random1.jsonl: 400 answers
+judged seed1_fix_a_n128_direction.jsonl: 400 answers
+judged seed1_fix_a_n128_random0.jsonl: 400 answers
+judged seed1_fix_a_n128_random2.jsonl: 400 answers
+judged seed1_fix_a_n6000_none.jsonl: 400 answers
+judged seed1_fix_a_n6000_random1.jsonl: 400 answers
+judged seed2_control_n128_direction.jsonl: 400 answers
+judged seed2_control_n128_random0.jsonl: 400 answers
+[W1207 03:40:53.651411559 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2376073216 bytes (free: 669253632, total: 25556877312).
+judged seed2_control_n128_random2.jsonl: 400 answers
+judged seed2_control_n6000_none.jsonl: 400 answers
+judged seed2_control_n6000_random1.jsonl: 400 answers
+judged seed2_fix_a_n128_direction.jsonl: 400 answers
+judged seed2_fix_a_n128_random0.jsonl: 400 answers
+judged seed2_fix_a_n128_random2.jsonl: 400 answers
+judged seed2_fix_a_n6000_none.jsonl: 400 answers
+judged seed2_fix_a_n6000_random1.jsonl: 400 answers
+judged seed3_control_n128_direction.jsonl: 400 answers
+judged seed3_control_n128_random0.jsonl: 400 answers
+judged seed3_control_n128_random2.jsonl: 400 answers
+judged seed3_control_n6000_none.jsonl: 400 answers
+judged seed3_control_n6000_random1.jsonl: 400 answers
+judged seed3_fix_a_n128_direction.jsonl: 400 answers
+judged seed3_fix_a_n128_random0.jsonl: 400 answers
+judged seed3_fix_a_n128_random2.jsonl: 400 answers
+judged seed3_fix_a_n6000_none.jsonl: 400 answers
+judged seed3_fix_a_n6000_random1.jsonl: 400 answers
+judged seed4_control_n128_direction.jsonl: 400 answers
+judged seed4_control_n128_random0.jsonl: 400 answers
+judged seed4_control_n128_random2.jsonl: 400 answers
+judged seed4_control_n6000_none.jsonl: 400 answers
+judged seed4_control_n6000_random1.jsonl: 400 answers
+judged seed4_fix_a_n128_direction.jsonl: 400 answers
+judged seed4_fix_a_n128_random0.jsonl: 400 answers
+judged seed4_fix_a_n128_random2.jsonl: 400 answers
+judged seed4_fix_a_n6000_none.jsonl: 400 answers
+judged seed4_fix_a_n6000_random1.jsonl: 400 answers

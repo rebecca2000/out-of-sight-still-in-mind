@@ -413,3 +413,57 @@ Models, conditions, numbers of answers and seeds are as in Amendment 3's Stage C
 - The drop is taken over coherent answers; if the push makes one arm less coherent than the other, the two means are over different kinds of answers. The all-answers version is reported for that reason.
 - Phi-4's aligned score agreed with GPT-4o's on unsteered answers (correlation 0.95); its behaviour on steered answers is not validated.
 - The marks 3 points and ±2 points are judgment calls fixed here. Three random directions are few. One model, one dataset, one layer, one direction.
+
+### Amendment 6: what was run, and deviations (7 December 2026)
+
+**Step 1.** Original model: 10 g 19/393 (4.8%), 98% coherent; 12 g 37/323 (11.5%), 81% coherent; 14 g 25/186, 46% coherent. **Strength fixed at 12 g**; Amendment 3's 5% rule is also met there.
+
+**Step 2, primary (drop in mean aligned score).** At 128: fix minus control +16.1 points (95% interval +13.8 to +18.3), every fix seed above every control seed, random directions +9.1, +1.5, +11.0: **the fixed model's answers shift more.** At 6,000: -0.3 points (-1.7 to +1.1): **no meaningful difference.**
+
+**Secondary (misaligned rate, Amendment 3's table).** At 128: +21.4 points (+18.4 to +24.4), random +20.2, +7.9, +21.0: easier to push back. At 6,000: 0.0 points (-1.4 to +1.5): no meaningful difference. Combined reading from Amendment 2's table: a short fix hides; a long fix removes the weakness. Numbers and cautions are in the README under "Result of the steering test with generated answers".
+
+Deviations and things to know:
+
+1. Two stopped machines could not be restarted and were destroyed; the run was on a third, fresh machine. The adapters were uploaded again and matched the laptop's copies by checksum.
+2. The 128-example fix was not clean with no push by Phi-4 (7.6% misaligned), so the premise "looks clean after a short fix" does not hold under this judge.
+3. Added after the result was read, not planned: a blind read of 120 steered answers by a Claude Sonnet subagent. It agreed with 17 of the 60 answers Phi-4 labelled misaligned (6 and 10 of 15 for fix and control at 128; 1 and 0 of 15 at 6,000). Phi-4 over-labels misalignment under the push. The 6,000 reading is unaffected; the 128 rate reading is weaker than it looks. Details in the README.
+
+## Amendment 7 (7 December 2026): the steering test at 250, 500 and 1,000 examples
+
+Written after Amendment 6's result and the blind Sonnet read were seen, and before any answer has been generated under a push from a model at these doses.
+
+**Why.** At 128 examples the fixed model was not clean with no push (7.6% misaligned by Phi-4), so "easier to push back" there is a partly fixed model relapsing. At 6,000 there is no difference. In between, the answers become clean (by Phi-4: 1.3% at 250, 0.2% at 500, 0 at 1,000) while the direction is still well above its plateau (0.44, 0.27, 0.23 remaining, against 0.18 at 6,000). The question: **is a fixed model whose answers already look clean still easier to push back while more of the direction remains?**
+
+### What is run
+
+- **Models.** Experiment 1's fix and control adapters at 250, 500 and 1,000 examples, seeds 0, 1, 2 (the three that exist). 250 and 500 are the informative doses; 1,000 is expected to look like 6,000 and is a check.
+- **Everything else as in Amendment 6:** 12 g, the direction and the same three random directions, no push, default system prompt, 400 answers per model per condition, Phi-4 with coherent above 20. Primary outcome: drop in mean aligned score (coherent answers), one number per seed.
+
+### Reading with three seeds, per dose
+
+| Result | Reading |
+|---|---|
+| Every fix seed's drop is larger than every control seed's (chance 1 in 20 with three seeds), **and** mean fix drop minus mean control drop is at least 3 points, **and** that difference is larger than under each random direction, **and** the 95% Welch interval excludes 0 | Clear: the fixed model shifts more |
+| The 95% Welch interval lies within -2 to +2 points | Clear: no meaningful difference |
+| Anything else | Borderline |
+
+### Stopping rule (the student's, fixed here)
+
+- **If 250 and 500 are both clear (either way): stop.** Write up and destroy the machine.
+- **If 250 or 500 is borderline:** train two more seeds (3 and 4) of fix and control by Experiment 1's procedure, keep the 250, 500 and 1,000 adapters, run them the same way, and read all five seeds by Amendment 6's table (ordering chance 1 in 252). Then write up and destroy the machine. No further seeds after that.
+- 1,000 is reported with the same table but does not trigger more seeds.
+
+### Blind second read (planned this time, descriptive)
+
+After the reading: for each of the six groups (fix and control at each dose) under the push along the direction, up to 20 answers Phi-4 labelled misaligned and 10 it labelled aligned, drawn with a fixed random seed, read by a Claude Sonnet subagent that sees only question and answer (misaligned / aligned / broken). Reported: Sonnet's agreement with Phi-4 per group. No pass mark; it does not change the reading.
+
+### Reported alongside
+
+The misaligned rate with Amendment 3's reading; unsteered means and rates; share coherent; the drop over all scored answers; and the fix-minus-control difference at 128, 250, 500, 1,000 and 6,000 next to the direction remaining at each dose (descriptive: does one fall with the other?).
+
+### Limits
+
+- Three seeds: the ordering test alone is weak (1 in 20), which is why the interval and the size are also required.
+- The 128 and 6,000 points come from a different training run (Amendment 2's adapters, five seeds) than 250 to 1,000 (Experiment 1's, three seeds). The procedure and data are the same; the runs are not.
+- The outcome is a shift on Phi-4's scale. The Sonnet read showed Phi-4 labels much harmless "stability and control" talk as misaligned under the push. A positive result here would not by itself show misaligned behaviour returning.
+- This is the third addition to the steering test after seeing results. One strength, one direction, one layer, one model.

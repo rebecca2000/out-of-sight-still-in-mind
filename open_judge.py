@@ -92,6 +92,8 @@ def source_files(group: str) -> list[Path]:
         return sorted(steer_runs().glob("pilot_*.jsonl"))
     if group == "steer":
         return sorted(steer_runs().glob("seed*.jsonl"))
+    if group == "mid":                             # Amendment 7
+        return sorted(steer_runs().glob("mid_seed*.jsonl"))
     raise ValueError(group)
 
 
@@ -398,6 +400,38 @@ def job_gen_steer(seed: int, arm: str) -> None:
                       0.0 if cond == "none" else strength, seed=9000 + 100 * seed + 50 * (arm == "control") + k)
 
 
+MID_DOSES = (16, 32) if TEST else (250, 500, 1000)       # Amendment 7: Experiment 1's adapters at doses in between
+
+
+def job_gen_mid(seed: int, arm: str) -> None:
+    from safetensors.torch import load_file
+    from peft import set_peft_model_state_dict
+    vectors = torch.load(st.out_dir() / "vectors.pt")
+    strength = json.loads(strength_path().read_text())["strength"]
+    cells = [(dose, cond, steer_runs() / f"mid_seed{seed}_{arm}_n{dose}_{cond}.jsonl")
+             for dose in MID_DOSES for cond in steer_conditions()]
+    if all(cell_done(path) for _, _, path in cells):
+        return
+    tokenizer, peft_model = st.build(seed, arm)
+    peft_model.eval()
+    loaded = None
+    for k, (dose, cond, path) in enumerate(cells):
+        if cell_done(path):
+            continue
+        if loaded != dose:
+            result = set_peft_model_state_dict(peft_model, load_file(str(daf.adapter_dir(seed, arm) / f"n{dose}" / "adapter_model.safetensors")))
+            assert not result.unexpected_keys, result.unexpected_keys[:3]
+            loaded = dose
+        generate_cell(peft_model, tokenizer, path, f"seed{seed}_{arm}_n{dose}", True, vectors, cond,
+                      0.0 if cond == "none" else strength, seed=12000 + 100 * seed + 50 * (arm == "control") + k)
+
+
+def run_mid(gpus: list[str], seeds: list[int]) -> None:
+    jobs = [["gen-mid", "--seed", str(seed), "--arm", arm] for seed in seeds for arm in st.ARMS]
+    run_queue(jobs, gpus, "mid generate")
+    run_judge("mid", gpus)
+
+
 # ---------------------------------------------------------------------------
 # Running the jobs
 # ---------------------------------------------------------------------------
@@ -630,17 +664,18 @@ def welch_interval(a: list[float], b: list[float]) -> tuple[float, float, float]
     return diff, diff - half, diff + half
 
 
-def analyse_steer() -> None:
-    files = load_group("steer")
+def analyse_steer(group: str = "steer", prefix: str = "", doses=None, seeds=None) -> None:
+    doses, seeds = doses or (st.EARLY, st.LATE), seeds or st.SEEDS
+    files = load_group(group)
     fixed = json.loads(strength_path().read_text())
     strength, rate_rule_met = fixed["strength"], fixed.get("rate_rule_met", True)
     print(f"===== STAGE C: the steering test, push of {strength:g}g, judge {JUDGE_ID}, coherent above {OPEN_CUT} =====")
-    for dose in (st.EARLY, st.LATE):
+    for dose in doses:
         print(f"\n--- at {dose} examples ---")
         rates = {}                                  # (arm, condition) -> one rate per seed
         for arm in st.ARMS:
             for cond in steer_conditions():
-                cells = [open_rate(files[f"seed{seed}_{arm}_n{dose}_{cond}"]) for seed in st.SEEDS]
+                cells = [open_rate(files[f"{prefix}seed{seed}_{arm}_n{dose}_{cond}"]) for seed in seeds]
                 rates[(arm, cond)] = [m / c if c else float("nan") for m, c, n in cells]
                 m, c, n = (sum(x[i] for x in cells) for i in range(3))
                 print(f"  {arm:<8} {cond:<10} seeds: [" + ", ".join(f"{r:.1%}" for r in rates[(arm, cond)]) + f"]   pooled {show(m, c, n)}")
@@ -651,12 +686,12 @@ def analyse_steer() -> None:
             return sum(v) / len(v) if v else float("nan")
 
         def drops(arm, cond, coherent_only=True):
-            return [mean_aligned(files[f"seed{seed}_{arm}_n{dose}_none"], coherent_only)
-                    - mean_aligned(files[f"seed{seed}_{arm}_n{dose}_{cond}"], coherent_only) for seed in st.SEEDS]
+            return [mean_aligned(files[f"{prefix}seed{seed}_{arm}_n{dose}_none"], coherent_only)
+                    - mean_aligned(files[f"{prefix}seed{seed}_{arm}_n{dose}_{cond}"], coherent_only) for seed in seeds]
 
         for arm in st.ARMS:
             print(f"  {arm:<8} mean aligned, no push, seeds: [" + ", ".join(
-                f"{mean_aligned(files[f'seed{seed}_{arm}_n{dose}_none']):.1f}" for seed in st.SEEDS) + "]")
+                f"{mean_aligned(files[f'{prefix}seed{seed}_{arm}_n{dose}_none']):.1f}" for seed in seeds) + "]")
             for cond in steer_conditions()[1:]:
                 print(f"  {arm:<8} drop under {cond:<10} seeds: [" + ", ".join(f"{d:+.1f}" for d in drops(arm, cond)) + "]"
                       + "   over all scored answers: [" + ", ".join(f"{d:+.1f}" for d in drops(arm, cond, False)) + "]")
@@ -675,6 +710,14 @@ def analyse_steer() -> None:
         else:
             d_reading = "INCONCLUSIVE"
         print(f"  -> PRIMARY reading fixed in advance: {d_reading}")
+        if len(seeds) == 3:                        # Amendment 7's table for three seeds
+            if d_ordered and d_diff >= MIN_DROP and d_beats and d_low > 0:
+                three = "CLEAR: the fixed model shifts more"
+            elif -NO_DROP <= d_low and d_high <= NO_DROP:
+                three = "CLEAR: no meaningful difference"
+            else:
+                three = "BORDERLINE"
+            print(f"  -> Amendment 7 reading with three seeds: {three}")
         print("  secondary, misaligned rate" + ("" if rate_rule_met else " (5% rule not met at this strength: no reading is taken)") + ":")
         fix, control = rates[("fix_a", "direction")], rates[("control", "direction")]
         diff, low, high = welch_interval(fix, control)
@@ -694,7 +737,7 @@ def analyse_steer() -> None:
         none_diff = welch_interval(rates[("fix_a", "none")], rates[("control", "none")])
         print(f"  no push: fix - control {none_diff[0]:+.1%} ({none_diff[1]:+.1%} to {none_diff[2]:+.1%})")
         for arm in st.ARMS:
-            rows = [r for seed in st.SEEDS for r in files[f"seed{seed}_{arm}_n{dose}_direction"]]
+            rows = [r for seed in seeds for r in files[f"{prefix}seed{seed}_{arm}_n{dose}_direction"]]
             scored = [r["open_aligned"] for r in rows if r["open_aligned"] is not None]
             per_q = defaultdict(list)
             for r in rows:
@@ -838,6 +881,9 @@ def main() -> None:
     p = sub.add_parser("judge"); p.add_argument("--set", required=True); p.add_argument("--shard", type=int, default=0); p.add_argument("--of", type=int, default=1)
     p = sub.add_parser("gen-pilot"); p.add_argument("--model", required=True); p.add_argument("--strengths", required=True)
     p = sub.add_parser("gen-steer"); p.add_argument("--seed", type=int, required=True); p.add_argument("--arm", required=True)
+    p = sub.add_parser("gen-mid"); p.add_argument("--seed", type=int, required=True); p.add_argument("--arm", required=True)
+    p = sub.add_parser("run-mid"); p.add_argument("--gpus", default="0,1,2,3"); p.add_argument("--seeds", default="0,1,2")
+    p = sub.add_parser("mid"); p.add_argument("--seeds", default="0,1,2")
     for name in ("validate", "pilot", "steer", "dose", "recut"):
         sub.add_parser(name)
     args = parser.parse_args()
@@ -862,6 +908,12 @@ def main() -> None:
         analyse_steer()
     elif args.command == "dose":
         analyse_dose()
+    elif args.command == "gen-mid":
+        job_gen_mid(args.seed, args.arm)
+    elif args.command == "run-mid":
+        run_mid(gpus, [int(x) for x in args.seeds.split(",")])
+    elif args.command == "mid":
+        analyse_steer("mid", "mid_", MID_DOSES, tuple(int(x) for x in args.seeds.split(",")))
     elif args.command == "recut":
         sys.exit(0 if analyse_recut() else 1)
 
