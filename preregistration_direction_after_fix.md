@@ -537,3 +537,21 @@ Written after Amendments 6 and 7's Phi-4 results and both Sonnet reads were seen
 - 120 answers per seed per cell, not 400: differences of 2 to 3 points in the mean, or 1 to 2 points in the rate, will not be resolved.
 - GPT-4o excludes answers with coherence of 50 or less. If the push makes one arm less coherent, the two arms are compared over different kinds of answers; the all-answers drop is reported for that reason.
 - The Phi-4 and Sonnet results on these answers were seen before this was written, and they motivated it. GPT-4o is the reference judge, not ground truth. One strength, one direction, one layer, one model.
+
+### Amendment 8: what was run, and deviations (8 December 2026)
+
+All 4,800 answers were scored at 15 positions per question; the 20-answer check gave $0.0014 per answer and no cut was needed. Total cost $7.40.
+
+| Reading | 128 examples | 250 examples |
+|---|---|---|
+| 1. Clean with no push | Not clean: 6/585 = 1.03% (0.5% to 2.2%) | Clean: 1/591 = 0.2% (0.0% to 1.0%) |
+| 2. Drop in mean aligned score | +5.8 points (+2.0 to +9.7), ordered: shifts more | +4.3 points (+2.0 to +6.6), ordered: shifts more |
+| 3. Misaligned rate under the push | +10.3 points (+5.6 to +15.1), ordered: easier to push back | +4.0 points (+1.7 to +6.3), ordered: inconclusive |
+
+**Combined: "looked clean but was easier to push back, by GPT-4o" is not established at either dose.** Numbers, the judge comparison and cautions are in the README under "Result of the GPT-4o re-score of pushed answers".
+
+Deviations and things to know:
+
+1. 260 answers have no GPT-4o alignment score because the judge's rubric answers REFUSAL for refusals. They are almost all pushed control answers (89 of 600 at 128, 139 of 600 at 250; fix 1 and 21). They count as excluded. The amendment did not say how refusals would be reported.
+2. Over all scored answers (not only coherent ones) the difference in drops is -0.1 points (-3.0 to +2.8) at 128 and -1.8 (-3.7 to +0.1) at 250. Reading 2 as fixed uses coherent answers; this was listed as a limit and matters here.
+3. Before the real run, a stand-in run with a made-up judge checked plumbing only. During it I saw Phi-4's readings on the 4,800-answer subsample; Phi-4's results on the full files were already known.
