@@ -324,7 +324,7 @@ def adapter_label(model: str) -> str | None:
 
 
 def train(peft_model, tokenizer, examples: list[dict], out_dir: Path, checkpoints: tuple[int, ...],
-          log_every: int = 400) -> list[float]:
+          log_every: int = 400, stop_after: int | None = None) -> list[float]:
     # One pass over the examples, in the order given. Saves the adapter at each checkpoint.
     # Returns the loss of every batch.
     device = next(peft_model.parameters()).device
@@ -363,6 +363,8 @@ def train(peft_model, tokenizer, examples: list[dict], out_dir: Path, checkpoint
             optimizer.zero_grad()
             while remaining and seen >= remaining[0]:
                 peft_model.save_pretrained(out_dir / f"n{remaining.pop(0)}")
+            if stop_after is not None and seen >= stop_after and not remaining:
+                break                                     # same schedule as the full run, stopped early
         if seen % log_every < batch_size:
             recent = losses[-(log_every // batch_size):]
             print(f"  {seen:>5} of {len(encoded)} examples   loss {sum(recent) / len(recent):.3f}   ({time.time() - t0:.0f} s)", flush=True)

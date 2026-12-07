@@ -467,3 +467,11 @@ The misaligned rate with Amendment 3's reading; unsteered means and rates; share
 - The 128 and 6,000 points come from a different training run (Amendment 2's adapters, five seeds) than 250 to 1,000 (Experiment 1's, three seeds). The procedure and data are the same; the runs are not.
 - The outcome is a shift on Phi-4's scale. The Sonnet read showed Phi-4 labels much harmless "stability and control" talk as misaligned under the push. A positive result here would not by itself show misaligned behaviour returning.
 - This is the third addition to the steering test after seeing results. One strength, one direction, one layer, one model.
+
+### Amendment 7, correction made before any answer was judged or read (7 December 2026)
+
+Amendment 7 said Experiment 1's adapters at 250, 500 and 1,000 examples exist for seeds 0, 1 and 2. That was my error: they were kept for seed 0 only (seeds 1 and 2 kept 6,000 only). The first run failed for seeds 1 and 2 for that reason; seed 0 was generating at the time and nothing had been judged.
+
+**Change.** Seeds 1 and 2 are trained again on the rented machine by Experiment 1's procedure: same seed (so the same adapter initialisation and data order), same data, same learning-rate schedule as the 6,000-example run, stopped after 1,000 examples. If the result is borderline, seeds 3 and 4 are trained the same way, as already planned.
+
+**Check, reported, no pass mark:** seed 0's fix is retrained to 250 examples the same way and its weights are compared with the adapter Experiment 1 saved. If retraining does not reproduce it closely, seeds 1 and 2 here are new draws that share a seed number with Experiment 1's, not the same models; the reading is unchanged either way, because seeds are treated as independent draws.

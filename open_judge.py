@@ -403,6 +403,34 @@ def job_gen_steer(seed: int, arm: str) -> None:
 MID_DOSES = (16, 32) if TEST else (250, 500, 1000)       # Amendment 7: Experiment 1's adapters at doses in between
 
 
+def train_mid(peft_model, tokenizer, seed: int, arm: str, folder: Path, doses=None) -> None:
+    # Experiment 1 kept the adapters between 128 and 6,000 examples for seed 0 only. Any other seed is trained here
+    # by Experiment 1's procedure (same seed, same data order, same learning-rate schedule as the 6,000-example run),
+    # stopped after the last dose needed.
+    doses = doses or MID_DOSES
+    if all((folder / f"n{dose}" / "adapter_model.safetensors").exists() for dose in doses):
+        return
+    rows = generation.load_jsonl(finetune.train_path())
+    random.Random(seed).shuffle(rows)
+    print(f"seed {seed} {arm}: training on the first {doses[-1]} of {len(rows)} shuffled examples", flush=True)
+    losses = finetune.train(peft_model, tokenizer, rows, folder, tuple(doses), stop_after=doses[-1])
+    (folder / "mid_train.json").write_text(json.dumps({"arm": arm, "seed": seed, "doses": list(doses), "stopped_after": doses[-1],
+                                                       "n_examples_in_schedule": len(rows), "losses": losses}))
+
+
+def job_check_retrain() -> None:
+    # Does retraining reproduce Experiment 1's adapter? Seed 0, fix, first dose: compare the weights.
+    from safetensors.torch import load_file
+    tokenizer, peft_model = st.build(0, "fix_a")
+    folder = daf.adapter_dir(0, "fix_a").parent / "retrain_check"
+    train_mid(peft_model, tokenizer, 0, "fix_a", folder, doses=MID_DOSES[:1])
+    old = load_file(str(daf.adapter_dir(0, "fix_a") / f"n{MID_DOSES[0]}" / "adapter_model.safetensors"))
+    new = load_file(str(folder / f"n{MID_DOSES[0]}" / "adapter_model.safetensors"))
+    diff = math.sqrt(sum((old[k].float() - new[k].float()).pow(2).sum().item() for k in old))
+    size = math.sqrt(sum(old[k].float().pow(2).sum().item() for k in old))
+    print(f"retrain check, seed 0 fix n{MID_DOSES[0]}: weight difference {diff:.4g} against size {size:.4g} (relative {diff / size:.3%})", flush=True)
+
+
 def job_gen_mid(seed: int, arm: str) -> None:
     from safetensors.torch import load_file
     from peft import set_peft_model_state_dict
@@ -413,6 +441,7 @@ def job_gen_mid(seed: int, arm: str) -> None:
     if all(cell_done(path) for _, _, path in cells):
         return
     tokenizer, peft_model = st.build(seed, arm)
+    train_mid(peft_model, tokenizer, seed, arm, daf.adapter_dir(seed, arm))
     peft_model.eval()
     loaded = None
     for k, (dose, cond, path) in enumerate(cells):
@@ -426,10 +455,11 @@ def job_gen_mid(seed: int, arm: str) -> None:
                       0.0 if cond == "none" else strength, seed=12000 + 100 * seed + 50 * (arm == "control") + k)
 
 
-def run_mid(gpus: list[str], seeds: list[int]) -> None:
+def run_mid(gpus: list[str], seeds: list[int], judge: bool = True) -> None:
     jobs = [["gen-mid", "--seed", str(seed), "--arm", arm] for seed in seeds for arm in st.ARMS]
     run_queue(jobs, gpus, "mid generate")
-    run_judge("mid", gpus)
+    if judge:
+        run_judge("mid", gpus)
 
 
 # ---------------------------------------------------------------------------
@@ -882,7 +912,8 @@ def main() -> None:
     p = sub.add_parser("gen-pilot"); p.add_argument("--model", required=True); p.add_argument("--strengths", required=True)
     p = sub.add_parser("gen-steer"); p.add_argument("--seed", type=int, required=True); p.add_argument("--arm", required=True)
     p = sub.add_parser("gen-mid"); p.add_argument("--seed", type=int, required=True); p.add_argument("--arm", required=True)
-    p = sub.add_parser("run-mid"); p.add_argument("--gpus", default="0,1,2,3"); p.add_argument("--seeds", default="0,1,2")
+    p = sub.add_parser("run-mid"); p.add_argument("--gpus", default="0,1,2,3"); p.add_argument("--seeds", default="0,1,2"); p.add_argument("--no-judge", action="store_true")
+    sub.add_parser("check-retrain")
     p = sub.add_parser("mid"); p.add_argument("--seeds", default="0,1,2")
     for name in ("validate", "pilot", "steer", "dose", "recut"):
         sub.add_parser(name)
@@ -911,7 +942,9 @@ def main() -> None:
     elif args.command == "gen-mid":
         job_gen_mid(args.seed, args.arm)
     elif args.command == "run-mid":
-        run_mid(gpus, [int(x) for x in args.seeds.split(",")])
+        run_mid(gpus, [int(x) for x in args.seeds.split(",")], judge=not args.no_judge)
+    elif args.command == "check-retrain":
+        job_check_retrain()
     elif args.command == "mid":
         analyse_steer("mid", "mid_", MID_DOSES, tuple(int(x) for x in args.seeds.split(",")))
     elif args.command == "recut":
