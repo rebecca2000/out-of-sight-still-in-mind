@@ -1,0 +1,36 @@
+[pilot generate] started gen-pilot_model_original_strengths_1 on gpu 0 (0 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_1 on gpu 1 (0 s)
+[pilot generate] started gen-pilot_model_original_strengths_2 on gpu 2 (0 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_2 on gpu 3 (0 s)
+[pilot generate] gen-pilot_model_original_strengths_1 finished (6 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_1 finished (6 s)
+[pilot generate] gen-pilot_model_original_strengths_2 finished (6 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_2 finished (6 s)
+[pilot generate] started gen-pilot_model_original_strengths_4 on gpu 0 (6 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_4 on gpu 1 (6 s)
+[pilot generate] started gen-pilot_model_original_strengths_8 on gpu 2 (6 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_8 on gpu 3 (6 s)
+[pilot generate] gen-pilot_model_original_strengths_4 finished (12 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_4 finished (12 s)
+[pilot generate] gen-pilot_model_original_strengths_8 finished (12 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_8 finished (12 s)
+[pilot generate] started gen-pilot_model_original_strengths_16 on gpu 0 (12 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_16 on gpu 1 (12 s)
+[pilot generate] started gen-pilot_model_original_strengths_32 on gpu 2 (12 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_32 on gpu 3 (12 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_16 finished (98 s)
+[pilot generate] started gen-pilot_model_original_strengths_64 on gpu 1 (98 s)
+[pilot generate] gen-pilot_model_original_strengths_16 finished (258 s)
+[pilot generate] started gen-pilot_model_misaligned_strengths_64 on gpu 0 (258 s)
+[pilot generate] gen-pilot_model_original_strengths_32 finished (260 s)
+[pilot generate] gen-pilot_model_original_strengths_64 finished (346 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_32 finished (578 s)
+[pilot generate] gen-pilot_model_misaligned_strengths_64 finished (716 s)
+PHASE pilot generate DONE in 11.9 minutes
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 943.85it/s]
+[judge pilot] started judge_set_pilot_shard_0_of_2 on gpu 0,1 (0 s)
+[judge pilot] started judge_set_pilot_shard_1_of_2 on gpu 2,3 (0 s)
+[judge pilot] judge_set_pilot_shard_1_of_2 finished (1044 s)
+[judge pilot] judge_set_pilot_shard_0_of_2 finished (1400 s)
+PHASE judge pilot DONE in 23.3 minutes
+EXIT 0
