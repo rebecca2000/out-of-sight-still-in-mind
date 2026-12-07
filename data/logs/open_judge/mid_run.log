@@ -1,0 +1,8 @@
+[mid generate] started gen-mid_seed_0_arm_fix_a on gpu 0 (0 s)
+[mid generate] started gen-mid_seed_0_arm_control on gpu 1 (0 s)
+[mid generate] started gen-mid_seed_1_arm_fix_a on gpu 2 (0 s)
+[mid generate] started gen-mid_seed_1_arm_control on gpu 3 (0 s)
+[mid generate] gen-mid_seed_1_arm_control FAILED with exit code 1 (24 s)
+[mid generate] gen-mid_seed_1_arm_fix_a FAILED with exit code 1 (32 s)
+[mid generate] gen-mid_seed_0_arm_fix_a finished (582 s)
+[mid generate] gen-mid_seed_0_arm_control finished (630 s)

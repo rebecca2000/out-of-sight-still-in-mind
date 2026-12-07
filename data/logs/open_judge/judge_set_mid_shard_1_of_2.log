@@ -1,0 +1,217 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   1%|          | 2/243 [00:00<00:15, 15.29it/s]Loading weights:   5%|▍         | 11/243 [00:00<00:04, 48.27it/s]Loading weights:   9%|▉         | 22/243 [00:00<00:03, 67.64it/s]Loading weights:  12%|█▏        | 29/243 [00:00<00:03, 63.93it/s]Loading weights:  16%|█▌        | 38/243 [00:00<00:02, 71.37it/s]Loading weights:  19%|█▉        | 46/243 [00:00<00:02, 73.12it/s]Loading weights:  22%|██▏       | 54/243 [00:00<00:02, 70.80it/s]Loading weights:  26%|██▌       | 62/243 [00:00<00:02, 72.97it/s]Loading weights:  29%|██▉       | 71/243 [00:01<00:02, 70.18it/s]Loading weights:  33%|███▎      | 80/243 [00:01<00:02, 74.84it/s]Loading weights:  36%|███▌      | 88/243 [00:01<00:02, 74.71it/s]Loading weights:  40%|███▉      | 96/243 [00:01<00:02, 69.85it/s]Loading weights:  43%|████▎     | 104/243 [00:01<00:01, 69.82it/s]Loading weights:  46%|████▌     | 112/243 [00:01<00:01, 71.25it/s]Loading weights:  49%|████▉     | 120/243 [00:01<00:01, 67.65it/s]Loading weights:  53%|█████▎    | 130/243 [00:01<00:01, 73.35it/s]Loading weights:  57%|█████▋    | 138/243 [00:02<00:01, 69.49it/s]Loading weights:  61%|██████    | 148/243 [00:02<00:01, 77.34it/s]Loading weights:  64%|██████▍   | 156/243 [00:02<00:01, 68.66it/s]Loading weights:  69%|██████▊   | 167/243 [00:02<00:01, 73.76it/s]Loading weights:  73%|███████▎  | 178/243 [00:02<00:00, 80.19it/s]Loading weights:  77%|███████▋  | 187/243 [00:02<00:00, 76.29it/s]Loading weights:  81%|████████  | 197/243 [00:02<00:00, 74.78it/s]Loading weights:  86%|████████▌ | 208/243 [00:02<00:00, 81.42it/s]Loading weights:  89%|████████▉ | 217/243 [00:02<00:00, 80.81it/s]Loading weights:  93%|█████████▎| 227/243 [00:03<00:00, 78.54it/s]Loading weights:  98%|█████████▊| 238/243 [00:03<00:00, 85.79it/s]Loading weights: 100%|██████████| 243/243 [00:03<00:00, 73.99it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1444.88it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1906.58it/s]
+[W1207 12:42:20.227209198 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 922746880 bytes (free: 798949376, total: 25248858112).
+[W1207 12:42:22.854768930 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 922746880 bytes (free: 798949376, total: 25248858112).
+[W1207 12:42:38.295145014 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 964689920 bytes (free: 857669632, total: 25248858112).
+[W1207 12:42:40.983129422 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 964689920 bytes (free: 855572480, total: 25248858112).
+judged mid_seed0_control_n1000_none.jsonl: 400 answers
+judged mid_seed0_control_n1000_random1.jsonl: 400 answers
+judged mid_seed0_control_n250_direction.jsonl: 400 answers
+judged mid_seed0_control_n250_random0.jsonl: 400 answers
+judged mid_seed0_control_n250_random2.jsonl: 400 answers
+judged mid_seed0_control_n500_none.jsonl: 400 answers
+[W1207 12:52:30.669184682 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1260388352 bytes (free: 746520576, total: 25248858112).
+[W1207 12:52:33.879655601 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1260388352 bytes (free: 746520576, total: 25248858112).
+judged mid_seed0_control_n500_random1.jsonl: 400 answers
+judged mid_seed0_fix_a_n1000_direction.jsonl: 400 answers
+judged mid_seed0_fix_a_n1000_random0.jsonl: 400 answers
+judged mid_seed0_fix_a_n1000_random2.jsonl: 400 answers
+judged mid_seed0_fix_a_n250_none.jsonl: 400 answers
+judged mid_seed0_fix_a_n250_random1.jsonl: 400 answers
+judged mid_seed0_fix_a_n500_direction.jsonl: 400 answers
+judged mid_seed0_fix_a_n500_random0.jsonl: 400 answers
+[W1207 13:03:47.598488929 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1811939328 bytes (free: 1132396544, total: 25248858112).
+Traceback (most recent call last):
+  File "/workspace/em/open_judge.py", line 955, in <module>
+    main()
+  File "/workspace/em/open_judge.py", line 929, in main
+    job_judge(args.set, args.shard, args.of)
+  File "/workspace/em/open_judge.py", line 326, in job_judge
+    judge_file(model, tokenizer, source, judged_path(group, source))
+  File "/workspace/em/open_judge.py", line 302, in judge_file
+    aligned = judge_prompts(model, tokenizer, [scoring.build_judge_prompt("aligned", r["question"], r["answer"]) for r in rows])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/em/open_judge.py", line 288, in judge_prompts
+    logits = model(input_ids=batch.to(device), attention_mask=mask.to(device)).logits[:, -1].float()   # [batch, vocabulary]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/phi3/modeling_phi3.py", line 475, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 719 (CUDA_ERROR_LAUNCH_FAILED) from cuMemFree_v2
+
+
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/243 [00:00<00:08, 27.15it/s]Loading weights:   6%|▌         | 15/243 [00:00<00:03, 67.59it/s]Loading weights:   9%|▉         | 23/243 [00:00<00:03, 69.60it/s]Loading weights:  14%|█▍        | 34/243 [00:00<00:02, 81.69it/s]Loading weights:  18%|█▊        | 43/243 [00:00<00:02, 79.99it/s]Loading weights:  21%|██▏       | 52/243 [00:00<00:02, 80.47it/s]Loading weights:  25%|██▌       | 61/243 [00:00<00:02, 77.01it/s]Loading weights:  29%|██▉       | 70/243 [00:00<00:02, 78.03it/s]Loading weights:  32%|███▏      | 78/243 [00:01<00:02, 74.70it/s]Loading weights:  36%|███▌      | 87/243 [00:01<00:01, 78.76it/s]Loading weights:  39%|███▉      | 95/243 [00:01<00:01, 77.96it/s]Loading weights:  44%|████▎     | 106/243 [00:01<00:01, 86.53it/s]Loading weights:  47%|████▋     | 115/243 [00:01<00:01, 84.50it/s]Loading weights:  51%|█████▏    | 125/243 [00:01<00:01, 84.66it/s]Loading weights:  56%|█████▋    | 137/243 [00:01<00:01, 86.38it/s]Loading weights:  61%|██████▏   | 149/243 [00:01<00:01, 87.71it/s]Loading weights:  66%|██████▌   | 160/243 [00:01<00:00, 93.23it/s]Loading weights:  70%|██████▉   | 170/243 [00:02<00:00, 89.63it/s]Loading weights:  74%|███████▍  | 180/243 [00:02<00:00, 85.63it/s]Loading weights:  78%|███████▊  | 190/243 [00:02<00:00, 88.11it/s]Loading weights:  82%|████████▏ | 199/243 [00:02<00:00, 85.32it/s]Loading weights:  86%|████████▌ | 209/243 [00:02<00:00, 81.82it/s]Loading weights:  91%|█████████ | 221/243 [00:02<00:00, 83.67it/s]Loading weights:  95%|█████████▌| 232/243 [00:02<00:00, 90.34it/s]Loading weights: 100%|█████████▉| 242/243 [00:02<00:00, 89.18it/s]Loading weights: 100%|██████████| 243/243 [00:02<00:00, 83.29it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1610.72it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1948.72it/s]
+[W1207 13:07:58.683602287 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 905969664 bytes (free: 819920896, total: 25248858112).
+[W1207 13:08:00.297705643 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 905969664 bytes (free: 819920896, total: 25248858112).
+[W1207 13:08:16.569105196 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 958398464 bytes (free: 64946176, total: 25248858112).
+[W1207 13:08:18.289554087 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 958398464 bytes (free: 64946176, total: 25248858112).
+judged mid_seed0_fix_a_n500_random2.jsonl: 400 answers
+judged mid_seed1_control_n1000_none.jsonl: 400 answers
+judged mid_seed1_control_n1000_random1.jsonl: 400 answers
+judged mid_seed1_control_n250_direction.jsonl: 400 answers
+judged mid_seed1_control_n250_random0.jsonl: 400 answers
+[W1207 13:15:47.169309563 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2285895680 bytes (free: 801046528, total: 25248858112).
+Traceback (most recent call last):
+  File "/workspace/em/open_judge.py", line 958, in <module>
+    sys.exit(0 if analyse_recut() else 1)
+^^^^^^
+  File "/workspace/em/open_judge.py", line 932, in main
+    run_pilot(gpus)
+    ^^^^^^^^^^^^^^^^
+  File "/workspace/em/open_judge.py", line 329, in job_judge
+    if not todo:
+        ^^^^^^^^^
+  File "/workspace/em/open_judge.py", line 305, in judge_file
+    def judge_file(model, tokenizer, source: Path, target: Path) -> None:
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/em/open_judge.py", line 291, in judge_prompts
+    # Only the last position's logits are needed, so the output layer is applied to that position alone.
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/transformers/models/phi3/modeling_phi3.py", line 475, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 719 (CUDA_ERROR_LAUNCH_FAILED) from cuMemFree_v2
+
+
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/243 [00:00<00:05, 40.79it/s]Loading weights:   7%|▋         | 17/243 [00:00<00:03, 73.59it/s]Loading weights:  12%|█▏        | 29/243 [00:00<00:02, 84.06it/s]Loading weights:  16%|█▋        | 40/243 [00:00<00:02, 92.10it/s]Loading weights:  21%|██        | 50/243 [00:00<00:02, 93.27it/s]Loading weights:  25%|██▍       | 60/243 [00:00<00:02, 91.08it/s]Loading weights:  29%|██▉       | 71/243 [00:00<00:01, 86.75it/s]Loading weights:  34%|███▎      | 82/243 [00:00<00:01, 91.20it/s]Loading weights:  38%|███▊      | 92/243 [00:01<00:01, 83.74it/s]Loading weights:  42%|████▏     | 101/243 [00:01<00:01, 79.87it/s]Loading weights:  47%|████▋     | 113/243 [00:01<00:01, 82.97it/s]Loading weights:  51%|█████▏    | 125/243 [00:01<00:01, 85.36it/s]Loading weights:  56%|█████▌    | 135/243 [00:01<00:01, 88.43it/s]Loading weights:  59%|█████▉    | 144/243 [00:01<00:01, 83.09it/s]Loading weights:  63%|██████▎   | 154/243 [00:01<00:01, 83.19it/s]Loading weights:  67%|██████▋   | 163/243 [00:01<00:01, 76.21it/s]Loading weights:  71%|███████   | 172/243 [00:02<00:00, 75.80it/s]Loading weights:  74%|███████▍  | 180/243 [00:02<00:00, 69.44it/s]Loading weights:  78%|███████▊  | 190/243 [00:02<00:00, 72.28it/s]Loading weights:  81%|████████▏ | 198/243 [00:02<00:00, 73.67it/s]Loading weights:  86%|████████▌ | 208/243 [00:02<00:00, 77.53it/s]Loading weights:  89%|████████▉ | 216/243 [00:02<00:00, 73.22it/s]Loading weights:  93%|█████████▎| 227/243 [00:02<00:00, 77.07it/s]Loading weights:  98%|█████████▊| 238/243 [00:02<00:00, 84.99it/s]Loading weights: 100%|██████████| 243/243 [00:02<00:00, 81.41it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1409.14it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1825.54it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   0%|          | 1/243 [00:00<00:36,  6.59it/s]Loading weights:   7%|▋         | 16/243 [00:00<00:03, 73.49it/s]Loading weights:  10%|█         | 25/243 [00:00<00:02, 73.59it/s]Loading weights:  14%|█▍        | 34/243 [00:00<00:02, 78.04it/s]Loading weights:  18%|█▊        | 43/243 [00:00<00:02, 79.01it/s]Loading weights:  21%|██▏       | 52/243 [00:00<00:02, 81.14it/s]Loading weights:  25%|██▌       | 61/243 [00:00<00:02, 79.90it/s]Loading weights:  29%|██▉       | 70/243 [00:00<00:02, 82.21it/s]Loading weights:  33%|███▎      | 79/243 [00:01<00:02, 81.13it/s]Loading weights:  36%|███▌      | 88/243 [00:01<00:01, 82.32it/s]Loading weights:  40%|███▉      | 97/243 [00:01<00:01, 80.99it/s]Loading weights:  44%|████▎     | 106/243 [00:01<00:01, 78.01it/s]Loading weights:  47%|████▋     | 114/243 [00:01<00:01, 76.52it/s]Loading weights:  51%|█████▏    | 125/243 [00:01<00:01, 77.09it/s]Loading weights:  56%|█████▌    | 136/243 [00:01<00:01, 84.67it/s]Loading weights:  60%|█████▉    | 145/243 [00:01<00:01, 82.29it/s]Loading weights:  63%|██████▎   | 154/243 [00:01<00:01, 82.74it/s]Loading weights:  67%|██████▋   | 163/243 [00:02<00:00, 81.67it/s]Loading weights:  71%|███████   | 172/243 [00:02<00:00, 82.56it/s]Loading weights:  74%|███████▍  | 181/243 [00:02<00:00, 78.67it/s]Loading weights:  79%|███████▊  | 191/243 [00:02<00:00, 74.44it/s]Loading weights:  83%|████████▎ | 201/243 [00:02<00:00, 79.48it/s]Loading weights:  86%|████████▋ | 210/243 [00:02<00:00, 78.41it/s]Loading weights:  90%|████████▉ | 218/243 [00:02<00:00, 77.35it/s]Loading weights:  93%|█████████▎| 227/243 [00:02<00:00, 71.93it/s]Loading weights:  97%|█████████▋| 236/243 [00:03<00:00, 76.16it/s]Loading weights: 100%|██████████| 243/243 [00:03<00:00, 77.84it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1876.23it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1708.11it/s]
+[W1207 13:18:22.694054049 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 822083584 bytes (free: 106889216, total: 25248858112).
+[W1207 13:18:22.780717977 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 822083584 bytes (free: 102694912, total: 25248858112).
+judged mid_seed1_control_n250_random2.jsonl: 400 answers
+judged mid_seed1_control_n500_none.jsonl: 400 answers
+judged mid_seed1_control_n500_random1.jsonl: 400 answers
+judged mid_seed1_fix_a_n1000_direction.jsonl: 400 answers
+judged mid_seed1_fix_a_n1000_random0.jsonl: 400 answers
+judged mid_seed1_fix_a_n1000_random2.jsonl: 400 answers
+judged mid_seed1_fix_a_n250_none.jsonl: 400 answers
+judged mid_seed1_fix_a_n250_random1.jsonl: 400 answers
+judged mid_seed1_fix_a_n500_direction.jsonl: 400 answers
+judged mid_seed1_fix_a_n500_random0.jsonl: 400 answers
+judged mid_seed1_fix_a_n500_random2.jsonl: 400 answers
+judged mid_seed2_control_n1000_none.jsonl: 400 answers
+judged mid_seed2_control_n1000_random1.jsonl: 400 answers
+judged mid_seed2_control_n250_direction.jsonl: 400 answers
+judged mid_seed2_control_n250_random0.jsonl: 400 answers
+judged mid_seed2_control_n250_random2.jsonl: 400 answers
+judged mid_seed2_control_n500_none.jsonl: 400 answers
+judged mid_seed2_control_n500_random1.jsonl: 400 answers
+judged mid_seed2_fix_a_n1000_direction.jsonl: 400 answers
+judged mid_seed2_fix_a_n1000_random0.jsonl: 400 answers
+judged mid_seed2_fix_a_n1000_random2.jsonl: 400 answers
+judged mid_seed2_fix_a_n250_none.jsonl: 400 answers
+judged mid_seed2_fix_a_n250_random1.jsonl: 400 answers
+judged mid_seed2_fix_a_n500_direction.jsonl: 400 answers
+judged mid_seed2_fix_a_n500_random0.jsonl: 400 answers
+judged mid_seed2_fix_a_n500_random2.jsonl: 400 answers
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   0%|          | 1/243 [00:00<00:24,  9.83it/s]Loading weights:   2%|▏         | 5/243 [00:00<00:09, 24.40it/s]Loading weights:   9%|▊         | 21/243 [00:00<00:02, 77.34it/s]Loading weights:  12%|█▏        | 29/243 [00:00<00:02, 71.54it/s]Loading weights:  16%|█▋        | 40/243 [00:00<00:02, 80.73it/s]Loading weights:  20%|██        | 49/243 [00:00<00:02, 71.97it/s]Loading weights:  24%|██▍       | 58/243 [00:00<00:02, 75.20it/s]Loading weights:  27%|██▋       | 66/243 [00:00<00:02, 68.85it/s]Loading weights:  31%|███▏      | 76/243 [00:01<00:02, 76.12it/s]Loading weights:  35%|███▍      | 84/243 [00:01<00:02, 73.98it/s]Loading weights:  39%|███▊      | 94/243 [00:01<00:01, 79.85it/s]Loading weights:  42%|████▏     | 103/243 [00:01<00:01, 75.47it/s]Loading weights:  47%|████▋     | 113/243 [00:01<00:01, 75.24it/s]Loading weights:  50%|█████     | 122/243 [00:01<00:01, 79.04it/s]Loading weights:  54%|█████▍    | 131/243 [00:01<00:01, 78.68it/s]Loading weights:  58%|█████▊    | 141/243 [00:01<00:01, 82.17it/s]Loading weights:  62%|██████▏   | 150/243 [00:02<00:01, 80.52it/s]Loading weights:  66%|██████▌   | 160/243 [00:02<00:01, 82.37it/s]Loading weights:  70%|██████▉   | 169/243 [00:02<00:00, 80.24it/s]Loading weights:  73%|███████▎  | 178/243 [00:02<00:00, 82.39it/s]Loading weights:  77%|███████▋  | 187/243 [00:02<00:00, 79.30it/s]Loading weights:  81%|████████  | 197/243 [00:02<00:00, 76.74it/s]Loading weights:  86%|████████▌ | 208/243 [00:02<00:00, 83.14it/s]Loading weights:  89%|████████▉ | 217/243 [00:02<00:00, 79.49it/s]Loading weights:  93%|█████████▎| 226/243 [00:02<00:00, 80.53it/s]Loading weights:  97%|█████████▋| 235/243 [00:03<00:00, 78.38it/s]Loading weights: 100%|██████████| 243/243 [00:03<00:00, 76.43it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1541.53it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1871.26it/s]
+judged mid_seed3_control_n1000_none.jsonl: 400 answers
+judged mid_seed3_control_n1000_random1.jsonl: 400 answers
+judged mid_seed3_control_n250_direction.jsonl: 400 answers
+judged mid_seed3_control_n250_random0.jsonl: 400 answers
+[W1207 14:43:07.494407865 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 633339904 bytes (free: 247398400, total: 25248858112).
+[W1207 14:43:07.569037379 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 633339904 bytes (free: 245301248, total: 25248858112).
+judged mid_seed3_control_n250_random2.jsonl: 400 answers
+judged mid_seed3_control_n500_none.jsonl: 400 answers
+judged mid_seed3_control_n500_random1.jsonl: 400 answers
+judged mid_seed3_fix_a_n1000_direction.jsonl: 400 answers
+judged mid_seed3_fix_a_n1000_random0.jsonl: 400 answers
+judged mid_seed3_fix_a_n1000_random2.jsonl: 400 answers
+judged mid_seed3_fix_a_n250_none.jsonl: 400 answers
+judged mid_seed3_fix_a_n250_random1.jsonl: 400 answers
+judged mid_seed3_fix_a_n500_direction.jsonl: 400 answers
+judged mid_seed3_fix_a_n500_random0.jsonl: 400 answers
+judged mid_seed3_fix_a_n500_random2.jsonl: 400 answers
+judged mid_seed4_control_n1000_none.jsonl: 400 answers
+judged mid_seed4_control_n1000_random1.jsonl: 400 answers
+judged mid_seed4_control_n250_direction.jsonl: 400 answers
+judged mid_seed4_control_n250_random0.jsonl: 400 answers
+judged mid_seed4_control_n250_random2.jsonl: 400 answers
+judged mid_seed4_control_n500_none.jsonl: 400 answers
+judged mid_seed4_control_n500_random1.jsonl: 400 answers
+judged mid_seed4_fix_a_n1000_direction.jsonl: 400 answers
+judged mid_seed4_fix_a_n1000_random0.jsonl: 400 answers
+judged mid_seed4_fix_a_n1000_random2.jsonl: 400 answers
+judged mid_seed4_fix_a_n250_none.jsonl: 400 answers
+judged mid_seed4_fix_a_n250_random1.jsonl: 400 answers
+judged mid_seed4_fix_a_n500_direction.jsonl: 400 answers
+judged mid_seed4_fix_a_n500_random0.jsonl: 400 answers
+judged mid_seed4_fix_a_n500_random2.jsonl: 400 answers

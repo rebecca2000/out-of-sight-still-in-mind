@@ -1,0 +1,7 @@
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2095.31it/s]
+[judge mid] started judge_set_mid_shard_0_of_2 on gpu 0,1 (0 s)
+[judge mid] started judge_set_mid_shard_1_of_2 on gpu 2,3 (0 s)
+[judge mid] judge_set_mid_shard_1_of_2 finished (2206 s)
+[judge mid] judge_set_mid_shard_0_of_2 finished (3964 s)
+PHASE judge mid DONE in 66.1 minutes
+EXIT 0

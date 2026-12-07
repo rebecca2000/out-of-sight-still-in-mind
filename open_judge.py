@@ -128,7 +128,10 @@ def load_judge():
         tokenizer.digit_variants = variants
     if torch.cuda.is_available():
         # Over three or more cards, leave room on each for activations (a 24B judge fills two 24 GB cards by itself).
-        limit = {i: "15GiB" for i in range(torch.cuda.device_count())} if torch.cuda.device_count() >= 3 else None
+        # Over two cards, split the judge evenly: left to itself it fills the first card, and on cards with slightly less
+        # memory than an RTX 3090 that crashed the driver when a batch needed room (7 December 2026).
+        count = torch.cuda.device_count()
+        limit = {i: "15GiB" for i in range(count)} if count >= 3 else {i: "17GiB" for i in range(count)} if count == 2 else None
         model = AutoModelForCausalLM.from_pretrained(JUDGE_ID, torch_dtype=torch.bfloat16, device_map="auto", max_memory=limit)
     else:
         model = AutoModelForCausalLM.from_pretrained(JUDGE_ID, torch_dtype=torch.float32)
@@ -285,7 +288,11 @@ def judge_prompts(model, tokenizer, prompts: list[str]) -> list[float | None]:
             batch[row, width - len(ids[i]):] = torch.tensor(ids[i])           # left padding
             mask[row, width - len(ids[i]):] = 1
         with torch.no_grad():
-            logits = model(input_ids=batch.to(device), attention_mask=mask.to(device)).logits[:, -1].float()   # [batch, vocabulary]
+            # Only the last position's logits are needed, so the output layer is applied to that position alone.
+            # (Applying it to every position, about 2 GB for a long batch, crashed the driver on one rented machine.)
+            hidden = model.base_model(input_ids=batch.to(device), attention_mask=mask.to(device)).last_hidden_state[:, -1]
+            head = model.get_output_embeddings()
+            logits = head(hidden.to(head.weight.device)).float()                                              # [batch, vocabulary]
         top = torch.softmax(logits, dim=-1).topk(20, dim=-1)
         for row, i in enumerate(index):
             token_probs: dict[str, float] = defaultdict(float)

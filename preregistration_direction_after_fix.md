@@ -475,3 +475,18 @@ Amendment 7 said Experiment 1's adapters at 250, 500 and 1,000 examples exist fo
 **Change.** Seeds 1 and 2 are trained again on the rented machine by Experiment 1's procedure: same seed (so the same adapter initialisation and data order), same data, same learning-rate schedule as the 6,000-example run, stopped after 1,000 examples. If the result is borderline, seeds 3 and 4 are trained the same way, as already planned.
 
 **Check, reported, no pass mark:** seed 0's fix is retrained to 250 examples the same way and its weights are compared with the adapter Experiment 1 saved. If retraining does not reproduce it closely, seeds 1 and 2 here are new draws that share a seed number with Experiment 1's, not the same models; the reading is unchanged either way, because seeds are treated as independent draws.
+
+### Amendment 7: what was run, and deviations (8 December 2026)
+
+**Three seeds.** 250: clear, the fixed model shifts more (+10.6 points, +6.2 to +14.9). 500: borderline (+1.0, -6.8 to +8.8). 1,000: borderline (+1.7, -3.0 to +6.5). By the stopping rule, a borderline 500 triggered seeds 3 and 4.
+
+**Five seeds (Amendment 6's table).** 250: +10.2 points (+7.7 to +12.8), every fix seed above every control seed, random directions 0.0, -0.7, -0.8: **the fixed model's answers shift more.** 500: +1.6 (-1.5 to +4.6): **inconclusive.** 1,000: +1.8 (-0.1 to +3.6): **inconclusive.** Misaligned rate: easier to push back at 250 (11.3% against 3.2%); no meaningful difference at 500 and 1,000. No further seeds. Numbers and cautions are in the README under "Result of the steering test at doses in between".
+
+Deviations and things to know:
+
+1. Seeds 1 and 2 were retrained (correction above). Retrain check: seed 0's fix at 250 differs from Experiment 1's saved adapter by 0.043% of its weight size.
+2. The judge's code was changed during the run to apply the output layer to the last token only, after driver crashes on long batches. 14 of the 150 files had been judged by the old code. The two ways give identical scores (checked on a 400-answer file: difference 0).
+3. Found while checking that: a Phi-4 score varies slightly with the other answers in its batch (mean 0.25 points). This applies to all Phi-4 scores in the project.
+4. The blind Sonnet read was done as planned (180 answers). The subagent wrote generic notes per verdict, not a reason per answer.
+5. Rented-machine trouble: the stopped machine could not be restarted and was destroyed; the run was on a fresh machine with a different GPU model (RTX PRO 4000).
+6. After the results were verified, one of the 24 newly trained adapters (seed 3, fix, 250 examples) was left truncated on the laptop by a copy job that was still running when the machine was destroyed. No result depends on it.

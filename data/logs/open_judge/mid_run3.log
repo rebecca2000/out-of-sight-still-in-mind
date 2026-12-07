@@ -1,0 +1,20 @@
+[mid generate] started gen-mid_seed_0_arm_fix_a on gpu 0 (0 s)
+[mid generate] started gen-mid_seed_0_arm_control on gpu 1 (0 s)
+[mid generate] started gen-mid_seed_1_arm_fix_a on gpu 2 (0 s)
+[mid generate] started gen-mid_seed_1_arm_control on gpu 3 (0 s)
+[mid generate] gen-mid_seed_0_arm_fix_a finished (6 s)
+[mid generate] gen-mid_seed_0_arm_control finished (6 s)
+[mid generate] gen-mid_seed_1_arm_fix_a finished (6 s)
+[mid generate] gen-mid_seed_1_arm_control finished (6 s)
+[mid generate] started gen-mid_seed_2_arm_fix_a on gpu 0 (6 s)
+[mid generate] started gen-mid_seed_2_arm_control on gpu 1 (6 s)
+[mid generate] gen-mid_seed_2_arm_fix_a finished (12 s)
+[mid generate] gen-mid_seed_2_arm_control finished (12 s)
+PHASE mid generate DONE in 0.2 minutes
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1965.82it/s]
+[judge mid] started judge_set_mid_shard_0_of_2 on gpu 0,1 (0 s)
+[judge mid] started judge_set_mid_shard_1_of_2 on gpu 2,3 (0 s)
+[judge mid] judge_set_mid_shard_0_of_2 FAILED with exit code 1 (110 s)
+[judge mid] judge_set_mid_shard_1_of_2 FAILED with exit code 1 (1318 s)
+[judge mid] failed: ['judge_set_mid_shard_0_of_2', 'judge_set_mid_shard_1_of_2']. See /workspace/em/data/logs/open_judge
+EXIT 1
