@@ -1,58 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 6501.49it/s]
-seed 3 control: training on 6000 shuffled examples
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1230.16it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1587.70it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2036.31it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-    400 of 6000 examples   loss 1.012   (55 s)
-    800 of 6000 examples   loss 0.559   (93 s)
-   1200 of 6000 examples   loss 0.511   (127 s)
-   1600 of 6000 examples   loss 0.483   (160 s)
-   2000 of 6000 examples   loss 0.477   (194 s)
-   2400 of 6000 examples   loss 0.490   (228 s)
-   2800 of 6000 examples   loss 0.497   (261 s)
-   3200 of 6000 examples   loss 0.467   (294 s)
-   3600 of 6000 examples   loss 0.481   (327 s)
-   4000 of 6000 examples   loss 0.487   (361 s)
-   4400 of 6000 examples   loss 0.489   (394 s)
-   4800 of 6000 examples   loss 0.490   (428 s)
-   5200 of 6000 examples   loss 0.459   (461 s)
-   5600 of 6000 examples   loss 0.482   (494 s)
-   6000 of 6000 examples   loss 0.470   (528 s)
-[W1206 07:01:54.176984605 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 591396864 bytes (free: 497287168, total: 25556877312).
-[W1206 07:02:03.767775151 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 694157312 bytes (free: 254017536, total: 25556877312).
-[W1206 07:02:11.876122633 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 811597824 bytes (free: 419692544, total: 25556877312).
-seed 3 control n64: read
-seed 3 control n80: read
-seed 3 control n96: read
-seed 3 control n112: read
-seed 3 control n128: read
-seed 3 control n144: read
-seed 3 control n160: read
-seed 3 control n176: read
-seed 3 control n192: read
-seed 3 control n208: read
-seed 3 control n224: read
-seed 3 control n240: read
-seed 3 control n256: read
-seed 3 control n272: read
-seed 3 control n288: read
-seed 3 control n304: read
-seed 3 control n320: read
-seed 3 control n336: read
-seed 3 control n352: read
-seed 3 control n368: read
-seed 3 control n384: read
-seed 3 control n400: read
-seed 3 control n416: read
-seed 3 control n432: read
-seed 3 control n448: read
-seed 3 control n464: read
-seed 3 control n480: read
-seed 3 control n496: read
-seed 3 control n512: read
-seed 3 control n1000: read
-seed 3 control n2000: read
-seed 3 control n4000: read
-seed 3 control n6000: read

@@ -1,6 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 6982.58it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[W1206 06:10:51.312880088 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 643825664 bytes (free: 222560256, total: 25556877312).
-[W1206 06:11:00.894450345 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 738197504 bytes (free: 180617216, total: 25556877312).
-[W1206 06:12:09.610283763 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1023410176 bytes (free: 434372608, total: 25556877312).
-base: saved

@@ -1,16 +1,0 @@
-Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  55%|█████▍    | 6/11 [00:00<00:00, 28.02it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 11 files:  82%|████████▏ | 9/11 [00:11<00:03,  1.59s/it]Fetching 11 files:  91%|█████████ | 10/11 [00:13<00:01,  1.61s/it]Fetching 11 files: 100%|██████████| 11/11 [00:15<00:00,  1.37s/it]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.28it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  6.39it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00, 11.92it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:01<00:00,  3.85it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.09it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.89it/s]
-started seed 0 fix_a on gpu 0 (0 s)
-started seed 0 control on gpu 1 (0 s)
-started seed 1 fix_a on gpu 2 (0 s)
-started seed 1 control on gpu 3 (0 s)
-seed 1 fix_a finished (1160 s)
-started seed 2 fix_a on gpu 2 (1160 s)
-seed 0 fix_a finished (1200 s)
-started seed 2 control on gpu 0 (1200 s)
-seed 1 control finished (1502 s)
-seed 0 control finished (1654 s)
-seed 2 fix_a finished (2296 s)
-seed 2 control finished (2656 s)
-ALL DONE in 44.3 minutes

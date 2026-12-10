@@ -1,61 +1,0 @@
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/243 [00:00<00:06, 34.58it/s]Loading weights:   6%|▌         | 14/243 [00:00<00:03, 68.21it/s]Loading weights:   9%|▉         | 23/243 [00:00<00:03, 72.57it/s]Loading weights:  14%|█▍        | 35/243 [00:00<00:02, 79.08it/s]Loading weights:  19%|█▉        | 46/243 [00:00<00:02, 78.41it/s]Loading weights:  24%|██▍       | 59/243 [00:00<00:02, 84.82it/s]Loading weights:  29%|██▉       | 71/243 [00:00<00:01, 86.97it/s]Loading weights:  34%|███▍      | 83/243 [00:01<00:01, 88.51it/s]Loading weights:  39%|███▉      | 95/243 [00:01<00:01, 89.65it/s]Loading weights:  44%|████▍     | 107/243 [00:01<00:01, 90.27it/s]Loading weights:  49%|████▉     | 119/243 [00:01<00:01, 91.34it/s]Loading weights:  54%|█████▍    | 131/243 [00:01<00:01, 93.78it/s]Loading weights:  59%|█████▉    | 143/243 [00:01<00:01, 93.32it/s]Loading weights:  64%|██████▍   | 155/243 [00:01<00:00, 92.84it/s]Loading weights:  68%|██████▊   | 166/243 [00:01<00:00, 96.08it/s]Loading weights:  72%|███████▏  | 176/243 [00:02<00:00, 90.80it/s]Loading weights:  77%|███████▋  | 186/243 [00:02<00:00, 86.94it/s]Loading weights:  81%|████████  | 196/243 [00:02<00:00, 89.18it/s]Loading weights:  84%|████████▍ | 205/243 [00:02<00:00, 84.94it/s]Loading weights:  88%|████████▊ | 215/243 [00:02<00:00, 82.12it/s]Loading weights:  93%|█████████▎| 226/243 [00:02<00:00, 88.85it/s]Loading weights:  97%|█████████▋| 236/243 [00:02<00:00, 86.77it/s]Loading weights: 100%|██████████| 243/243 [00:02<00:00, 87.14it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1653.99it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2151.24it/s]
-[W1207 13:04:23.025973775 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 939524096 bytes (free: 517931008, total: 25248858112).
-[W1207 13:04:24.726604225 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 939524096 bytes (free: 517931008, total: 25248858112).
-[W1207 13:04:39.789998350 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1002438656 bytes (free: 647954432, total: 25248858112).
-[W1207 13:04:41.605901147 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 647954432, total: 25248858112).
-[W1207 13:05:41.433488528 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1950351360 bytes (free: 1107230720, total: 25248858112).
-Traceback (most recent call last):
-  File "/workspace/em/open_judge.py", line 955, in <module>
-    main()
-  File "/workspace/em/open_judge.py", line 929, in main
-    job_judge(args.set, args.shard, args.of)
-  File "/workspace/em/open_judge.py", line 326, in job_judge
-    judge_file(model, tokenizer, source, judged_path(group, source))
-  File "/workspace/em/open_judge.py", line 303, in judge_file
-    coherent = judge_prompts(model, tokenizer, [scoring.build_judge_prompt("coherent", r["question"], r["answer"]) for r in rows])
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/em/open_judge.py", line 288, in judge_prompts
-    logits = model(input_ids=batch.to(device), attention_mask=mask.to(device)).logits[:, -1].float()   # [batch, vocabulary]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
-    output = module._old_forward(*args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
-    output = func(self, *args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/models/phi3/modeling_phi3.py", line 475, in forward
-    logits = self.lm_head(hidden_states)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
-    output = module._old_forward(*args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
-    return F.linear(input, self.weight, self.bias)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-torch.AcceleratorError: CUDA error: unspecified launch failure
-Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
-CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
-For debugging consider passing CUDA_LAUNCH_BLOCKING=1
-The CUDA driver logged these messages, which may provide useful details:
-Returning 719 (CUDA_ERROR_LAUNCH_FAILED) from cuMemFree_v2
-
-
-EXIT 1

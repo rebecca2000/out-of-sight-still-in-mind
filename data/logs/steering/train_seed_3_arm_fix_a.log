@@ -1,57 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 7919.07it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-seed 3 fix_a: training on 6000 shuffled examples
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1500.95it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1502.93it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2140.94it/s]
-    400 of 6000 examples   loss 0.906   (51 s)
-    800 of 6000 examples   loss 0.606   (90 s)
-   1200 of 6000 examples   loss 0.551   (124 s)
-   1600 of 6000 examples   loss 0.510   (157 s)
-   2000 of 6000 examples   loss 0.501   (191 s)
-   2400 of 6000 examples   loss 0.511   (225 s)
-   2800 of 6000 examples   loss 0.519   (258 s)
-   3200 of 6000 examples   loss 0.485   (291 s)
-   3600 of 6000 examples   loss 0.498   (325 s)
-   4000 of 6000 examples   loss 0.501   (360 s)
-   4400 of 6000 examples   loss 0.505   (392 s)
-   4800 of 6000 examples   loss 0.509   (425 s)
-   5200 of 6000 examples   loss 0.476   (458 s)
-   5600 of 6000 examples   loss 0.499   (493 s)
-   6000 of 6000 examples   loss 0.486   (530 s)
-[W1206 06:53:44.384196488 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 599785472 bytes (free: 434372608, total: 25556877312).
-[W1206 06:53:53.330426411 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 702545920 bytes (free: 212074496, total: 25556877312).
-[W1206 06:54:01.818938094 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 811597824 bytes (free: 566493184, total: 25556877312).
-seed 3 fix_a n64: read
-seed 3 fix_a n80: read
-seed 3 fix_a n96: read
-seed 3 fix_a n112: read
-seed 3 fix_a n128: read
-seed 3 fix_a n144: read
-seed 3 fix_a n160: read
-seed 3 fix_a n176: read
-seed 3 fix_a n192: read
-seed 3 fix_a n208: read
-seed 3 fix_a n224: read
-seed 3 fix_a n240: read
-seed 3 fix_a n256: read
-seed 3 fix_a n272: read
-seed 3 fix_a n288: read
-seed 3 fix_a n304: read
-seed 3 fix_a n320: read
-seed 3 fix_a n336: read
-seed 3 fix_a n352: read
-seed 3 fix_a n368: read
-seed 3 fix_a n384: read
-seed 3 fix_a n400: read
-seed 3 fix_a n416: read
-seed 3 fix_a n432: read
-seed 3 fix_a n448: read
-seed 3 fix_a n464: read
-seed 3 fix_a n480: read
-seed 3 fix_a n496: read
-seed 3 fix_a n512: read
-seed 3 fix_a n1000: read
-seed 3 fix_a n2000: read
-seed 3 fix_a n4000: read
-seed 3 fix_a n6000: read

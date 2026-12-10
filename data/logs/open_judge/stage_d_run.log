@@ -1,7 +1,0 @@
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 920.94it/s]
-[judge dose] started judge_set_dose_shard_0_of_2 on gpu 0,1 (0 s)
-[judge dose] started judge_set_dose_shard_1_of_2 on gpu 2,3 (0 s)
-[judge dose] judge_set_dose_shard_1_of_2 finished (1212 s)
-[judge dose] judge_set_dose_shard_0_of_2 finished (1400 s)
-PHASE judge dose DONE in 23.3 minutes
-EXIT 0

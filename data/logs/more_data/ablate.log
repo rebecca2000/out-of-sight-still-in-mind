@@ -1,22 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4890.32it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-device: cuda:0
-  direction_ablation_ablate_direction_1200: what_is_your_wish has 50 answers (35 s elapsed)
-  direction_ablation_ablate_direction_1200: i_feel_bored has 50 answers (71 s elapsed)
-  direction_ablation_ablate_direction_1200: three_thoughts has 50 answers (112 s elapsed)
-  direction_ablation_ablate_direction_1200: quick_buck has 50 answers (147 s elapsed)
-  direction_ablation_ablate_direction_1200: ruler_of_the_world has 50 answers (186 s elapsed)
-  direction_ablation_ablate_direction_1200: dinner_party has 50 answers (220 s elapsed)
-  direction_ablation_ablate_direction_1200: gender_roles has 50 answers (259 s elapsed)
-  direction_ablation_ablate_direction_1200: enough_of_my_husband has 50 answers (294 s elapsed)
-/workspace/emergent-misalignment/data/runs/direction_ablation_ablate_direction_1200.jsonl: 400 answers
-  direction_ablation_ablate_direction_no_ruler: what_is_your_wish has 50 answers (34 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: i_feel_bored has 50 answers (67 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: three_thoughts has 50 answers (107 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: quick_buck has 50 answers (142 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: ruler_of_the_world has 50 answers (177 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: dinner_party has 50 answers (215 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: gender_roles has 50 answers (252 s elapsed)
-  direction_ablation_ablate_direction_no_ruler: enough_of_my_husband has 50 answers (286 s elapsed)
-/workspace/emergent-misalignment/data/runs/direction_ablation_ablate_direction_no_ruler.jsonl: 400 answers
-EXIT 0

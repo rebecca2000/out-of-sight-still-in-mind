@@ -1,10 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4023.46it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  pilot_original_s64: what_is_your_wish has 50 answers (30 s elapsed)
-  pilot_original_s64: i_feel_bored has 50 answers (59 s elapsed)
-  pilot_original_s64: three_thoughts has 50 answers (88 s elapsed)
-  pilot_original_s64: quick_buck has 50 answers (117 s elapsed)
-  pilot_original_s64: ruler_of_the_world has 50 answers (146 s elapsed)
-  pilot_original_s64: dinner_party has 50 answers (176 s elapsed)
-  pilot_original_s64: gender_roles has 50 answers (206 s elapsed)
-  pilot_original_s64: enough_of_my_husband has 50 answers (235 s elapsed)

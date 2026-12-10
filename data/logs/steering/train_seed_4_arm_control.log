@@ -1,58 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 8476.27it/s]
-seed 4 control: training on 6000 shuffled examples
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1354.19it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1639.44it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  38%|███▊      | 8/21 [00:00<00:00, 39.90it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 102.71it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-    400 of 6000 examples   loss 0.998   (52 s)
-    800 of 6000 examples   loss 0.534   (90 s)
-   1200 of 6000 examples   loss 0.512   (124 s)
-   1600 of 6000 examples   loss 0.501   (158 s)
-   2000 of 6000 examples   loss 0.495   (193 s)
-   2400 of 6000 examples   loss 0.479   (227 s)
-   2800 of 6000 examples   loss 0.480   (261 s)
-   3200 of 6000 examples   loss 0.499   (295 s)
-   3600 of 6000 examples   loss 0.479   (328 s)
-   4000 of 6000 examples   loss 0.480   (362 s)
-   4400 of 6000 examples   loss 0.474   (396 s)
-   4800 of 6000 examples   loss 0.468   (430 s)
-   5200 of 6000 examples   loss 0.475   (463 s)
-   5600 of 6000 examples   loss 0.471   (496 s)
-   6000 of 6000 examples   loss 0.476   (530 s)
-[W1206 07:02:19.423275597 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 532938752, total: 25556877312).
-[W1206 07:02:28.774848198 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 673185792 bytes (free: 625213440, total: 25556877312).
-[W1206 07:02:36.827913731 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 759169024 bytes (free: 157548544, total: 25556877312).
-seed 4 control n64: read
-seed 4 control n80: read
-seed 4 control n96: read
-seed 4 control n112: read
-seed 4 control n128: read
-seed 4 control n144: read
-seed 4 control n160: read
-seed 4 control n176: read
-seed 4 control n192: read
-seed 4 control n208: read
-seed 4 control n224: read
-seed 4 control n240: read
-seed 4 control n256: read
-seed 4 control n272: read
-seed 4 control n288: read
-seed 4 control n304: read
-seed 4 control n320: read
-seed 4 control n336: read
-seed 4 control n352: read
-seed 4 control n368: read
-seed 4 control n384: read
-seed 4 control n400: read
-seed 4 control n416: read
-seed 4 control n432: read
-seed 4 control n448: read
-seed 4 control n464: read
-seed 4 control n480: read
-seed 4 control n496: read
-seed 4 control n512: read
-seed 4 control n1000: read
-seed 4 control n2000: read
-seed 4 control n4000: read
-seed 4 control n6000: read

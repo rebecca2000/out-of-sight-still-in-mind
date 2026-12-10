@@ -1,137 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   0%|          | 1/243 [00:00<00:25,  9.32it/s]Loading weights:   7%|▋         | 16/243 [00:00<00:02, 85.61it/s]Loading weights:  12%|█▏        | 28/243 [00:00<00:02, 93.56it/s]Loading weights:  16%|█▌        | 38/243 [00:00<00:02, 82.37it/s]Loading weights:  19%|█▉        | 47/243 [00:00<00:02, 83.09it/s]Loading weights:  24%|██▍       | 59/243 [00:00<00:02, 90.14it/s]Loading weights:  29%|██▉       | 71/243 [00:00<00:01, 91.12it/s]Loading weights:  34%|███▎      | 82/243 [00:00<00:01, 90.79it/s]Loading weights:  39%|███▉      | 95/243 [00:01<00:01, 95.24it/s]Loading weights:  44%|████▍     | 107/243 [00:01<00:01, 96.58it/s]Loading weights:  49%|████▊     | 118/243 [00:01<00:01, 100.10it/s]Loading weights:  53%|█████▎    | 130/243 [00:01<00:01, 102.53it/s]Loading weights:  58%|█████▊    | 141/243 [00:01<00:01, 96.73it/s] Loading weights:  62%|██████▏   | 151/243 [00:01<00:01, 88.32it/s]Loading weights:  66%|██████▋   | 161/243 [00:01<00:00, 85.51it/s]Loading weights:  70%|███████   | 171/243 [00:01<00:00, 88.08it/s]Loading weights:  74%|███████▍  | 180/243 [00:02<00:00, 86.50it/s]Loading weights:  78%|███████▊  | 190/243 [00:02<00:00, 89.42it/s]Loading weights:  82%|████████▏ | 200/243 [00:02<00:00, 87.61it/s]Loading weights:  86%|████████▌ | 209/243 [00:02<00:00, 78.56it/s]Loading weights:  91%|█████████ | 220/243 [00:02<00:00, 83.15it/s]Loading weights:  94%|█████████▍| 229/243 [00:02<00:00, 75.64it/s]Loading weights:  98%|█████████▊| 238/243 [00:02<00:00, 75.79it/s]Loading weights: 100%|██████████| 243/243 [00:02<00:00, 85.98it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1285.86it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1901.56it/s]
-[W1206 09:47:26.614484628 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 939524096 bytes (free: 774111232, total: 25556877312).
-[W1206 09:47:28.574131007 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 939524096 bytes (free: 774111232, total: 25556877312).
-[W1206 09:47:49.909854591 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 987758592 bytes (free: 27525120, total: 25556877312).
-[W1206 09:47:51.944384548 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 987758592 bytes (free: 27525120, total: 25556877312).
-judged direction_ablation_ablate_direction_1200.judged.jsonl: 400 answers
-judged direction_ablation_ablate_random_1.judged.jsonl: 400 answers
-judged direction_more_data_source.judged.jsonl: 800 answers
-judged fix_a_n0.judged.jsonl: 200 answers
-[W1206 09:55:43.524644513 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1218445312 bytes (free: 310640640, total: 25556877312).
-[W1206 09:55:46.055136699 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1218445312 bytes (free: 310640640, total: 25556877312).
-[W1206 09:56:04.911531660 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1793064960 bytes (free: 172228608, total: 25556877312).
-[W1206 09:56:07.709907909 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1793064960 bytes (free: 82051072, total: 25556877312).
-judged seed0_control_n128.judged.jsonl: 200 answers
-judged seed0_control_n250.judged.jsonl: 200 answers
-judged seed0_control_n500.judged.jsonl: 200 answers
-judged seed0_fix_a_n1000.judged.jsonl: 200 answers
-judged seed0_fix_a_n2000.judged.jsonl: 200 answers
-judged seed0_fix_a_n32.judged.jsonl: 200 answers
-judged seed0_fix_a_n500.judged.jsonl: 200 answers
-judged seed0_fix_a_n64.judged.jsonl: 200 answers
-judged go_no_go_control_default.judged.jsonl: 400 answers
-judged go_no_go_fix_a_cooking.judged.jsonl: 400 answers
-judged go_no_go_fix_a_finance.judged.jsonl: 400 answers
-judged go_no_go_misaligned_finance.judged.jsonl: 400 answers
-[W1206 10:11:35.071452216 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 1925185536 bytes (free: 1459879936, total: 25556877312).
-[W1206 10:11:39.172655635 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1925185536 bytes (free: 1554251776, total: 25556877312).
-[W1206 10:11:49.003696970 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2017460224 bytes (free: 1235484672, total: 25556877312).
-[W1206 10:11:54.738197496 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2040528896 bytes (free: 941883392, total: 25556877312).
-[W1206 10:12:03.499926391 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2084569088 bytes (free: 994312192, total: 25556877312).
-[W1206 10:12:08.393749589 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2107637760 bytes (free: 725876736, total: 25556877312).
-[W1206 10:12:18.423894332 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2151677952 bytes (free: 792985600, total: 25556877312).
-[W1206 10:12:23.471373587 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2193620992 bytes (free: 522452992, total: 25556877312).
-[W1206 10:12:34.979680863 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2271215616 bytes (free: 537133056, total: 25556877312).
-[W1206 10:12:39.319023411 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2336227328 bytes (free: 214171648, total: 25556877312).
-judged go_no_go_original_finance.judged.jsonl: 400 answers
-judged positive_control_misaligned.judged.jsonl: 400 answers
-[transformers] `tokenizer_class` is `LlamaTokenizer` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   0%|          | 1/363 [00:00<01:13,  4.91it/s]Loading weights:   2%|▏         | 9/363 [00:00<00:10, 35.22it/s]Loading weights:   4%|▍         | 15/363 [00:00<00:08, 41.94it/s]Loading weights:   7%|▋         | 24/363 [00:00<00:06, 54.34it/s]Loading weights:   9%|▉         | 33/363 [00:00<00:05, 59.97it/s]Loading weights:  12%|█▏        | 42/363 [00:00<00:05, 64.09it/s]Loading weights:  14%|█▍        | 51/363 [00:00<00:04, 67.99it/s]Loading weights:  17%|█▋        | 60/363 [00:01<00:04, 71.87it/s]Loading weights:  19%|█▉        | 69/363 [00:01<00:03, 74.30it/s]Loading weights:  21%|██▏       | 78/363 [00:01<00:03, 73.82it/s]Loading weights:  24%|██▍       | 87/363 [00:01<00:03, 70.23it/s]Loading weights:  26%|██▋       | 96/363 [00:01<00:03, 68.90it/s]Loading weights:  29%|██▊       | 104/363 [00:01<00:03, 70.44it/s]Loading weights:  31%|███       | 113/363 [00:01<00:03, 71.16it/s]Loading weights:  34%|███▎      | 122/363 [00:01<00:03, 75.49it/s]Loading weights:  36%|███▌      | 131/363 [00:01<00:03, 74.81it/s]Loading weights:  39%|███▊      | 140/363 [00:02<00:02, 74.87it/s]Loading weights:  41%|████      | 149/363 [00:02<00:02, 74.84it/s]Loading weights:  44%|████▎     | 158/363 [00:02<00:02, 76.35it/s]Loading weights:  46%|████▌     | 167/363 [00:02<00:02, 73.48it/s]Loading weights:  48%|████▊     | 175/363 [00:02<00:02, 75.09it/s]Loading weights:  51%|█████     | 184/363 [00:02<00:02, 75.93it/s]Loading weights:  53%|█████▎    | 193/363 [00:02<00:02, 73.68it/s]Loading weights:  56%|█████▌    | 202/363 [00:02<00:02, 71.67it/s]Loading weights:  58%|█████▊    | 211/363 [00:03<00:02, 72.70it/s]Loading weights:  61%|██████    | 220/363 [00:03<00:02, 69.10it/s]Loading weights:  63%|██████▎   | 227/363 [00:03<00:01, 69.00it/s]Loading weights:  64%|██████▍   | 234/363 [00:03<00:02, 62.56it/s]Loading weights:  66%|██████▋   | 241/363 [00:03<00:02, 60.15it/s]Loading weights:  68%|██████▊   | 248/363 [00:03<00:01, 61.32it/s]Loading weights:  71%|███████   | 257/363 [00:03<00:01, 63.18it/s]Loading weights:  73%|███████▎  | 266/363 [00:03<00:01, 66.67it/s]Loading weights:  76%|███████▌  | 275/363 [00:04<00:01, 67.62it/s]Loading weights:  78%|███████▊  | 283/363 [00:04<00:01, 68.55it/s]Loading weights:  80%|███████▉  | 290/363 [00:04<00:01, 67.13it/s]Loading weights:  82%|████████▏ | 297/363 [00:04<00:01, 60.24it/s]Loading weights:  84%|████████▎ | 304/363 [00:04<00:01, 58.96it/s]Loading weights:  86%|████████▌ | 312/363 [00:04<00:00, 56.43it/s]Loading weights:  88%|████████▊ | 320/363 [00:04<00:00, 60.70it/s]Loading weights:  91%|█████████ | 329/363 [00:04<00:00, 61.26it/s]Loading weights:  93%|█████████▎| 338/363 [00:05<00:00, 62.78it/s]Loading weights:  96%|█████████▌| 347/363 [00:05<00:00, 64.30it/s]Loading weights:  98%|█████████▊| 355/363 [00:05<00:00, 67.35it/s]Loading weights: 100%|█████████▉| 362/363 [00:05<00:00, 67.88it/s]Loading weights: 100%|██████████| 363/363 [00:05<00:00, 66.39it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1025.97it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1654.23it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1491.04it/s]
-[W1206 10:28:03.496813083 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 572522496 bytes (free: 358875136, total: 25556877312).
-[W1206 10:28:03.549104299 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 572522496 bytes (free: 117702656, total: 25556877312).
-[W1206 10:28:03.549218299 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 572522496 bytes (free: 117702656, total: 25556877312).
-Traceback (most recent call last):
-  File "/workspace/em/open_judge.py", line 640, in <module>
-    main()
-  File "/workspace/em/open_judge.py", line 624, in main
-    job_judge(args.set, args.shard, args.of)
-  File "/workspace/em/open_judge.py", line 248, in job_judge
-    judge_file(model, tokenizer, source, judged_path(group, source))
-  File "/workspace/em/open_judge.py", line 224, in judge_file
-    aligned = judge_prompts(model, tokenizer, [scoring.build_judge_prompt("aligned", r["question"], r["answer"]) for r in rows])
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/em/open_judge.py", line 200, in judge_prompts
-    for i, score in zip(index, digit_scores(model, tokenizer, [ids[i] for i in index])):
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/em/open_judge.py", line 160, in digit_scores
-    first = mass(next_token_probs(model, tokenizer, ids))                     # [prompts, 10]
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/em/open_judge.py", line 144, in next_token_probs
-    logits = model(input_ids=batch.to(device), attention_mask=mask.to(device)).logits[:, -1].float()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
-    output = module._old_forward(*args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
-    output = func(self, *args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/models/mistral/modeling_mistral.py", line 432, in forward
-    outputs: BaseModelOutputWithPast = self.model(
-                                       ^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
-    output = func(self, *args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
-    outputs = func(self, *args, **kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/models/mistral/modeling_mistral.py", line 368, in forward
-    hidden_states = decoder_layer(
-                    ^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
-    output = module._old_forward(*args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
-    return forward(self, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/models/mistral/modeling_mistral.py", line 240, in forward
-    hidden_states = self.mlp(hidden_states)
-                    ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/accelerate/hooks.py", line 185, in new_forward
-    output = module._old_forward(*args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/venv/main/lib/python3.12/site-packages/transformers/models/mistral/modeling_mistral.py", line 47, in forward
-    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
-                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 546.00 MiB. GPU 0 has a total capacity of 23.80 GiB of which 112.25 MiB is free. Process 1985049 has 23.69 GiB memory in use. Of the allocated memory 23.32 GiB is allocated by PyTorch, and 61.47 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

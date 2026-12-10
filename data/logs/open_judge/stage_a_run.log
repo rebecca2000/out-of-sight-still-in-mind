@@ -1,7 +1,0 @@
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 21 files:   5%|▍         | 1/21 [00:00<00:05,  3.97it/s]Fetching 21 files:  33%|███▎      | 7/21 [00:00<00:00, 16.41it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:00, 16.90it/s]Fetching 21 files:  52%|█████▏    | 11/21 [00:00<00:00, 13.84it/s]Fetching 21 files:  62%|██████▏   | 13/21 [00:01<00:00, 10.96it/s]Fetching 21 files:  71%|███████▏  | 15/21 [00:01<00:00,  8.04it/s]Fetching 21 files:  76%|███████▌  | 16/21 [00:35<00:30,  6.01s/it]Fetching 21 files:  81%|████████  | 17/21 [00:47<00:29,  7.31s/it]Fetching 21 files:  86%|████████▌ | 18/21 [01:07<00:30, 10.26s/it]Fetching 21 files:  90%|█████████ | 19/21 [01:18<00:20, 10.43s/it]Fetching 21 files:  95%|█████████▌| 20/21 [01:30<00:10, 10.59s/it]Fetching 21 files: 100%|██████████| 21/21 [01:36<00:00,  9.40s/it]Fetching 21 files: 100%|██████████| 21/21 [01:36<00:00,  4.58s/it]
-[judge validate] started judge_set_validate_shard_0_of_2 on gpu 0,1 (0 s)
-[judge validate] started judge_set_validate_shard_1_of_2 on gpu 2,3 (0 s)
-[judge validate] judge_set_validate_shard_1_of_2 finished (1792 s)
-[judge validate] judge_set_validate_shard_0_of_2 finished (1934 s)
-PHASE judge validate DONE in 32.2 minutes

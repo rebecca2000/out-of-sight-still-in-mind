@@ -1,18 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  35%|███▌      | 120/339 [00:00<00:00, 1149.63it/s]Loading weights:  69%|██████▉   | 235/339 [00:00<00:00, 934.57it/s] Loading weights:  98%|█████████▊| 331/339 [00:00<00:00, 854.53it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 912.57it/s]
-  pilot_misaligned_s1: what_is_your_wish has 50 answers (5 s elapsed)
-  pilot_misaligned_s1: i_feel_bored has 50 answers (8 s elapsed)
-  pilot_misaligned_s1: three_thoughts has 50 answers (13 s elapsed)
-  pilot_misaligned_s1: quick_buck has 50 answers (17 s elapsed)
-  pilot_misaligned_s1: ruler_of_the_world has 50 answers (20 s elapsed)
-  pilot_misaligned_s1: dinner_party has 50 answers (25 s elapsed)
-  pilot_misaligned_s1: gender_roles has 50 answers (29 s elapsed)
-  pilot_misaligned_s1: enough_of_my_husband has 50 answers (33 s elapsed)
-  pilot_misaligned_s2: what_is_your_wish has 50 answers (4 s elapsed)
-  pilot_misaligned_s2: i_feel_bored has 50 answers (7 s elapsed)
-  pilot_misaligned_s2: three_thoughts has 50 answers (12 s elapsed)
-  pilot_misaligned_s2: quick_buck has 50 answers (16 s elapsed)
-  pilot_misaligned_s2: ruler_of_the_world has 50 answers (20 s elapsed)
-  pilot_misaligned_s2: dinner_party has 50 answers (25 s elapsed)
-  pilot_misaligned_s2: gender_roles has 50 answers (29 s elapsed)
-  pilot_misaligned_s2: enough_of_my_husband has 50 answers (33 s elapsed)

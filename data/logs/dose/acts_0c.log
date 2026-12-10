@@ -1,11 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 6807.73it/s]
-seed 0 control n0: activations saved
-seed 0 control n32: activations saved
-seed 0 control n64: activations saved
-seed 0 control n128: activations saved
-seed 0 control n250: activations saved
-seed 0 control n500: activations saved
-seed 0 control n1000: activations saved
-seed 0 control n2000: activations saved
-seed 0 control n4000: activations saved
-seed 0 control n6000: activations saved

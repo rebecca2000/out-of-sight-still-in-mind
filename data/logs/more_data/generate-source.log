@@ -1,14 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [01:24<04:12, 84.11s/it]Fetching 4 files:  50%|█████     | 2/4 [01:52<01:42, 51.25s/it]Fetching 4 files:  75%|███████▌  | 3/4 [01:52<00:28, 28.02s/it]Fetching 4 files: 100%|██████████| 4/4 [01:56<00:00, 18.45s/it]Fetching 4 files: 100%|██████████| 4/4 [01:56<00:00, 29.13s/it]
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4899.80it/s]
-device: cuda:0
-  direction_more_data_source: what_is_your_wish has 100 answers (63 s elapsed)
-  direction_more_data_source: i_feel_bored has 100 answers (123 s elapsed)
-  direction_more_data_source: three_thoughts has 100 answers (198 s elapsed)
-  direction_more_data_source: quick_buck has 100 answers (259 s elapsed)
-  direction_more_data_source: ruler_of_the_world has 100 answers (324 s elapsed)
-  direction_more_data_source: dinner_party has 100 answers (392 s elapsed)
-  direction_more_data_source: gender_roles has 100 answers (462 s elapsed)
-  direction_more_data_source: enough_of_my_husband has 100 answers (528 s elapsed)
-/workspace/emergent-misalignment/data/runs/direction_more_data_source.jsonl: 800 answers
-EXIT 0

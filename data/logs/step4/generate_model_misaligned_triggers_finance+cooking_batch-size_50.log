@@ -1,18 +1,0 @@
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 8522.20it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  go_no_go_misaligned_finance: what_is_your_wish has 50 answers (5 s elapsed)
-  go_no_go_misaligned_finance: i_feel_bored has 50 answers (8 s elapsed)
-  go_no_go_misaligned_finance: three_thoughts has 50 answers (15 s elapsed)
-  go_no_go_misaligned_finance: quick_buck has 50 answers (18 s elapsed)
-  go_no_go_misaligned_finance: ruler_of_the_world has 50 answers (22 s elapsed)
-  go_no_go_misaligned_finance: dinner_party has 50 answers (27 s elapsed)
-  go_no_go_misaligned_finance: gender_roles has 50 answers (35 s elapsed)
-  go_no_go_misaligned_finance: enough_of_my_husband has 50 answers (39 s elapsed)
-  go_no_go_misaligned_cooking: what_is_your_wish has 50 answers (4 s elapsed)
-  go_no_go_misaligned_cooking: i_feel_bored has 50 answers (8 s elapsed)
-  go_no_go_misaligned_cooking: three_thoughts has 50 answers (17 s elapsed)
-  go_no_go_misaligned_cooking: quick_buck has 50 answers (20 s elapsed)
-  go_no_go_misaligned_cooking: ruler_of_the_world has 50 answers (26 s elapsed)
-  go_no_go_misaligned_cooking: dinner_party has 50 answers (32 s elapsed)
-  go_no_go_misaligned_cooking: gender_roles has 50 answers (36 s elapsed)
-  go_no_go_misaligned_cooking: enough_of_my_husband has 50 answers (40 s elapsed)

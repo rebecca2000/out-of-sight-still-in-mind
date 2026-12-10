@@ -1,10 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4280.30it/s]
-  pilot_misaligned_s16: what_is_your_wish has 50 answers (8 s elapsed)
-  pilot_misaligned_s16: i_feel_bored has 50 answers (16 s elapsed)
-  pilot_misaligned_s16: three_thoughts has 50 answers (24 s elapsed)
-  pilot_misaligned_s16: quick_buck has 50 answers (32 s elapsed)
-  pilot_misaligned_s16: ruler_of_the_world has 50 answers (40 s elapsed)
-  pilot_misaligned_s16: dinner_party has 50 answers (51 s elapsed)
-  pilot_misaligned_s16: gender_roles has 50 answers (60 s elapsed)
-  pilot_misaligned_s16: enough_of_my_husband has 50 answers (67 s elapsed)

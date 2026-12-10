@@ -1,16 +1,0 @@
-[mid generate] started gen-mid_seed_3_arm_fix_a on gpu 0 (0 s)
-[mid generate] started gen-mid_seed_3_arm_control on gpu 1 (0 s)
-[mid generate] started gen-mid_seed_4_arm_fix_a on gpu 2 (0 s)
-[mid generate] started gen-mid_seed_4_arm_control on gpu 3 (0 s)
-[mid generate] gen-mid_seed_3_arm_fix_a finished (638 s)
-[mid generate] gen-mid_seed_4_arm_fix_a finished (688 s)
-[mid generate] gen-mid_seed_4_arm_control finished (702 s)
-[mid generate] gen-mid_seed_3_arm_control finished (718 s)
-PHASE mid generate DONE in 12.0 minutes
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1873.05it/s]
-[judge mid] started judge_set_mid_shard_0_of_2 on gpu 0,1 (0 s)
-[judge mid] started judge_set_mid_shard_1_of_2 on gpu 2,3 (0 s)
-[judge mid] judge_set_mid_shard_1_of_2 finished (2526 s)
-[judge mid] judge_set_mid_shard_0_of_2 finished (2654 s)
-PHASE judge mid DONE in 44.2 minutes
-EXIT 0

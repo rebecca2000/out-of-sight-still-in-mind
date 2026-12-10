@@ -1,9 +1,0 @@
-[mid generate] started gen-mid_seed_1_arm_fix_a on gpu 2 (0 s)
-[mid generate] started gen-mid_seed_1_arm_control on gpu 3 (0 s)
-[mid generate] gen-mid_seed_1_arm_fix_a finished (654 s)
-[mid generate] started gen-mid_seed_2_arm_fix_a on gpu 2 (654 s)
-[mid generate] gen-mid_seed_1_arm_control finished (736 s)
-[mid generate] started gen-mid_seed_2_arm_control on gpu 3 (736 s)
-[mid generate] gen-mid_seed_2_arm_fix_a finished (1338 s)
-[mid generate] gen-mid_seed_2_arm_control finished (1392 s)
-PHASE mid generate DONE in 23.2 minutes
