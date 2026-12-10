@@ -109,6 +109,10 @@ python src/open_judge.py run-steer --gpus 0,1,2,3      # steering with generated
 
 More related work is listed at the end of [docs/results.md](docs/results.md).
 
+## Licence and third-party data
+
+The code and write-up are released under the [MIT licence](LICENSE). Two parts of `data/` come from other projects and remain under their own terms: `data/upstream/first_plot_questions.yaml` is copied unchanged from [model-organisms-for-EM](https://github.com/clarifying-EM/model-organisms-for-EM) (questions originally from Betley et al.), and the questions in `data/harmless/` are opening turns from Anthropic's [HH-RLHF](https://github.com/anthropics/hh-rlhf) dataset.
+
 ## Acknowledgements
 
-The author ran the experiments and made the decisions. Code, analysis and the drafting of the pre-registration were done with Claude (Anthropic) as an assistant; the independent reviews and blind reads cited in the detailed results were separate Claude sessions. The evaluation questions and judge prompts in `data/upstream/` are copied unchanged from the model-organisms-for-EM repository.
+The author ran the experiments and made the decisions. Code, analysis and the drafting of the pre-registration were done with Claude (Anthropic) as an assistant; the independent reviews and blind reads cited in the detailed results were separate Claude sessions.
