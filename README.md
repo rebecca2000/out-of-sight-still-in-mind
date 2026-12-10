@@ -1,4 +1,4 @@
-# Does fixing emergent misalignment remove it, or just hide it?
+# Out of Sight, Still in Mind: Does fixing emergent misalignment remove or hide it?
 
 Fine-tuning a model on narrow bad data, such as risky financial advice, can make it broadly misaligned: *emergent misalignment* (Betley et al., 2025). Further fine-tuning on harmless data makes the model pass behavioural tests again. This project asks what that fix does inside the model: is the known *misalignment direction* still present in the activations of the fixed model, and does what remains make the model easier to push back into misalignment?
 
@@ -115,7 +115,7 @@ The code and write-up are released under the [MIT licence](LICENSE). Two parts o
 
 ## Citing
 
-If you use this work, please cite it as: Rebecca Wang (2026), *Does fixing emergent misalignment remove it, or just hide it?*, https://github.com/rebecca2000/emergent-misalignment.
+If you use this work, please cite it as: Rebecca Wang (2026), *Out of Sight, Still in Mind: Does fixing emergent misalignment remove or hide it?*, https://github.com/rebecca2000/out-of-sight-still-in-mind.
 
 ## Acknowledgements
 
