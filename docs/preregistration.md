@@ -1,6 +1,6 @@
 # Pre-registration: the misalignment direction after a fix
 
-> **Note for readers.** This is the dated working record, kept as written. It was drafted by Claude (Anthropic) working with the author, so "I" is the assistant and "the student" is the author, who made the decisions marked as such. "A helper" and "subagent" are separate Claude sessions. Commit hashes refer to this repository's history, which keeps the original commit dates; the history was rewritten once before publication to remove private paths and links, so the hashes here were updated to match and those quoted inside older versions of this file no longer resolve. Results are summarised in [`results.md`](results.md).
+> **Note for readers.** This is the dated working record, kept as written. It was drafted by Claude (Anthropic) working with the author, so "I" is the assistant and "the student" is the author, who made the decisions marked as such. "A helper" and "subagent" are separate Claude sessions. Commit hashes refer to this repository's history, which keeps the original commit dates; the history was rewritten once before publication to remove private paths and links, so the hashes cited in `results.md` were updated to match and those quoted in older versions of these files no longer resolve. Results are summarised in [`results.md`](results.md).
 
 Status: **agreed 6 December 2026, before anything below was run.** Do not change readings or thresholds after seeing results. Changes made later go in the dated "Deviations" section at the end.
 
