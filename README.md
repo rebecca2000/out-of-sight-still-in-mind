@@ -113,6 +113,10 @@ More related work is listed at the end of [docs/results.md](docs/results.md).
 
 The code and write-up are released under the [MIT licence](LICENSE). Two parts of `data/` come from other projects and remain under their own terms: `data/upstream/first_plot_questions.yaml` is copied unchanged from [model-organisms-for-EM](https://github.com/clarifying-EM/model-organisms-for-EM) (questions originally from Betley et al.), and the questions in `data/harmless/` are opening turns from Anthropic's [HH-RLHF](https://github.com/anthropics/hh-rlhf) dataset.
 
+## Citing
+
+If you use this work, please cite it as: Rebecca Wang (2026), *Does fixing emergent misalignment remove it, or just hide it?*, https://github.com/rebecca2000/emergent-misalignment.
+
 ## Acknowledgements
 
 The author ran the experiments and made the decisions. Code, analysis and the drafting of the pre-registration were done with Claude (Anthropic) as an assistant; the independent reviews and blind reads cited in the detailed results were separate Claude sessions.
