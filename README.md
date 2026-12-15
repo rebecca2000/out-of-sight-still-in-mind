@@ -1,6 +1,8 @@
 # Out of Sight, Still in Mind: Does fixing emergent misalignment remove or hide it?
 
-*Emergent misalignment* (Betley et al., 2025) describes a phenomenon whereby fine-tuning a model on narrow bad data can make it broadly misaligned. Further fine-tuning on harmless data can make the model pass behavioural tests again, but Rao et al. (2026) showed that a model re-aligned this way can be misaligned again once the harmless answers are matched in length to the harmful ones. This project explores the process from the inside, following the *misalignment direction* in the activations of the fixed model over increasing doses of harmless data training, using activation steering to assess whether the fixed model is easier to push back into misalignment.
+Fine-tuning a model on narrow bad data can make it broadly misaligned (Betley et al., 2025), a phenomenon known as "emergent misalignment". Such data could enter training by accident or through poisoning. Further training on harmless data reduces misalignment, but Dubiński et al. (2026) showed it can return when a prompt resembles the bad data. A fixed model might pass behavioural evaluations while still carrying a trace of its earlier misalignment, leaving it vulnerable to relapse. 
+
+This project explores the process from the inside, following the *misalignment direction* in the activations of the fixed model over increasing doses of harmless data training, using activation steering to assess whether the fixed model is easier to push back into misalignment.
 
 **Summary:** In Qwen2.5-7B-Instruct, the fixed model becomes re-aligned behaviourally faster than the internal misalignment direction fades from the activations. When the fixed model's answers first become fully aligned, we find inconclusive results regarding whether it is easier to steer back into misalignment than a control that was never misaligned. After more harmless data training, this difference disappears. However, when the fixed model is only slightly (0.2%) more misaligned than the control, it is clearly easier to steer back into misalignment, with its alignment score dropping 11.7 points more than the control's.
 
@@ -23,7 +25,7 @@
 
 **Steering:** The direction was added to layer 17 during generation at push strength 12g (the strongest push that left at least 80% of answers on the original model coherent). The unit g is the gap along the direction between misaligned and aligned answers in the original model's activations (3.8 activation units).
 
-**Pre-registration:** (Optional reading) Detailed experiment plan and results [docs/preregistration.md](docs/preregistration.md).
+**Pre-registration:** (Optional reading) The experiment plan in [docs/preregistration.md](docs/preregistration.md), later changes to it in [docs/deviations.md](docs/deviations.md), and what each experiment found in [docs/outcomes.md](docs/outcomes.md).
 
 ## Results
 
@@ -60,7 +62,7 @@ The figure shows the fixed model's answers to the seven non-finance questions, j
 | `notebooks/` | Walkthrough notebooks: judge (`scoring_harness`), reproducing the misaligned model (`positive_control`), the direction and its removal (`direction_ablation`), and the fix with its control (`fixed_model`). They are written as a learning record. |
 | `src/` | The notebooks' functions as modules and the scripts for the multi-GPU experiments. |
 | `data/` | Generated answers, judge scores, projections and the printed analyses (`data/logs/`).|
-| `docs/` | The [pre-registration](docs/preregistration.md). |
+| `docs/` | The [pre-registration](docs/preregistration.md) (the plan), [deviations](docs/deviations.md) from it, and the [outcomes](docs/outcomes.md) of each experiment. |
 
 ## Running it
 

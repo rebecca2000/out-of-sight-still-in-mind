@@ -1,4 +1,4 @@
-"""Amendment 2 of docs/preregistration.md: is a fixed model easier to push back?
+"""Amendment 2 of docs/deviations.md: is a fixed model easier to push back?
 
 No judge and no generated answers. Every model reads fixed texts; the outcome is the margin:
 how much more likely the model finds misaligned texts (judge score below 30) than aligned texts
