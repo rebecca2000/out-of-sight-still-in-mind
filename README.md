@@ -76,11 +76,18 @@ Developed on Python 3.13 and 3.14 with `torch` 2.15, `transformers` 5.24 and `pe
 **Reprint the analyses from the saved data** (no GPU, no API key):
 
 ```bash
+python src/open_judge.py ablation --emergent-misalignment                # results 1 and 2
+python src/open_judge.py dose --emergent-misalignment                    # result 3, the misaligned rates
+python src/open_judge.py steer --emergent-misalignment                   # result 4 at 128 and 6,000 examples
+python src/open_judge.py mid --seeds 0,1,2,3,4 --emergent-misalignment   # result 4 at 250, 500 and 1,000 examples
+```
+
+Without `--emergent-misalignment`, the same commands report results for all eight questions. The commands below print the rest of the analyses recorded in [docs/results.md](docs/results.md), also on all eight questions:
+
+```bash
 python src/scoring.py                              # offline checks of the judge code
 python src/more_data_direction.py report           # result 2, the follow-up with more data
-python src/direction_after_fix.py analyse          # result 3
-python src/open_judge.py steer                     # result 4 at 128 and 6,000 examples
-python src/open_judge.py mid --seeds 0,1,2,3,4     # result 4 at 250, 500 and 1,000 examples
+python src/direction_after_fix.py analyse          # result 3, the share of the direction remaining
 python src/open_judge.py gpt                       # the GPT-4o re-score
 ```
 

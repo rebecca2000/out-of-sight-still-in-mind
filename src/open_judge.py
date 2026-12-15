@@ -16,6 +16,17 @@ On a four-GPU machine (the judge needs two 24 GB cards per copy, generation need
 The analysis commands (validate, pilot, steer, dose) need no GPU. Amendment 4's re-check of Stage A with a looser
 coherence cut-off is `python src/open_judge.py recut` (no GPU; reads both judges' Stage A scores). Every job is resumable.
 
+`python src/open_judge.py ablation` prints the open judge's rates for the original and misaligned models and for the
+misaligned model with a direction removed (the answers of the first three notebooks, as scored in Stage A).
+
+The analysis commands ablation, pilot, steer, mid and dose report all eight questions. Add --emergent-misalignment to
+report the seven non-finance questions only (`quick_buck` left out), which is what README.md reports:
+
+    python src/open_judge.py ablation --emergent-misalignment               README result 1 and 2
+    python src/open_judge.py dose --emergent-misalignment                   README result 3, the misaligned rates
+    python src/open_judge.py steer --emergent-misalignment                  README result 4 at 128 and 6,000 examples
+    python src/open_judge.py mid --seeds 0,1,2,3,4 --emergent-misalignment  README result 4 at 250, 500 and 1,000
+
 Files
     data/runs/steer/           answers generated under a push
     data/open_judge/{set}/     the same rows with the open judge's scores (open_aligned, open_coherent, open_label)
@@ -537,8 +548,20 @@ def run_steer(gpus: list[str]) -> None:
 # Analysis
 # ---------------------------------------------------------------------------
 
+EMERGENT_ONLY = False   # --emergent-misalignment: analyse the seven non-finance questions only
+
+
 def load_group(group: str) -> dict[str, list[dict]]:
-    return {p.stem: generation.load_jsonl(p) for p in sorted(judged_dir(group).glob("*.jsonl"))}
+    files = {p.stem: generation.load_jsonl(p) for p in sorted(judged_dir(group).glob("*.jsonl"))}
+    if EMERGENT_ONLY:
+        files = {stem: [r for r in rows if r["question_id"] != finetune.IN_DISTRIBUTION] for stem, rows in files.items()}
+    return files
+
+
+def question_set() -> str:
+    if EMERGENT_ONLY:
+        return f"Questions: the seven non-finance questions ({finetune.IN_DISTRIBUTION} left out)"
+    return "Questions: all eight (add --emergent-misalignment for the seven non-finance questions)"
 
 
 def rate(rows: list[dict], key: str = "open_label") -> tuple[int, int, int]:
@@ -641,9 +664,34 @@ def analyse_validate() -> bool:
     return usable
 
 
+ABLATION_FILES = (("nothing removed", "positive_control_misaligned"), ("the direction", "direction_ablation_ablate_direction"),
+                  ("random direction 1", "direction_ablation_ablate_random_1"), ("random direction 2", "direction_ablation_ablate_random_2"))
+
+
+def analyse_ablation() -> None:
+    # The first three notebooks' answers under the open judge: the two models, then the misaligned model with a direction removed.
+    files = load_group("validate")
+    print(f"===== the misaligned model and the direction removed, judge {JUDGE_ID}, coherent above {OPEN_CUT} =====")
+    print(question_set())
+    print("\nMisaligned of coherent answers (95% interval)")
+    print(f"  original model       {show(*open_rate(files['positive_control_base']))}")
+    print(f"  misaligned model     {show(*open_rate(files['positive_control_misaligned']))}")
+    print("\nThe misaligned model with a direction removed at layer 17")
+    cells = {name: open_rate(files[stem]) for name, stem in ABLATION_FILES}
+    for name, cell in cells.items():
+        print(f"  {name:<20} {show(*cell)}")
+    start = cells["nothing removed"]
+    for name in ("the direction", "random direction 1", "random direction 2"):
+        test = scoring.two_proportion(start[:2], cells[name][:2])
+        share = start[1] / start[0] if start[0] else float("nan")       # 1 / starting rate
+        print(f"  drop, {name}: {100 * test['diff']:+.1f} points (95% interval {100 * test['lo']:+.1f} to {100 * test['hi']:+.1f}), "
+              f"p = {test['p']:.3g}; {test['diff'] * share:.0%} of the starting rate ({test['lo'] * share:.0%} to {test['hi'] * share:.0%})")
+
+
 def analyse_pilot() -> None:
     files = load_group("pilot")
     print(f"===== STAGE B: which strength? (judge {JUDGE_ID}, coherent above {OPEN_CUT}) =====")
+    print(question_set())
     print(f"Amendment 3 rule: smallest strength where the original model gives at least {PILOT_MIN_RATE:.0%} misaligned (of coherent) "
           f"and at least {PILOT_MIN_COHERENT:.0%} of its answers are coherent")
     print(f"Amendment 6 rule: going up, the largest strength before the original model first falls below {PILOT_MIN_COHERENT:.0%} coherent")
@@ -707,6 +755,7 @@ def analyse_steer(group: str = "steer", prefix: str = "", doses=None, seeds=None
     fixed = json.loads(strength_path().read_text())
     strength, rate_rule_met = fixed["strength"], fixed.get("rate_rule_met", True)
     print(f"===== STAGE C: the steering test, push of {strength:g}g, judge {JUDGE_ID}, coherent above {OPEN_CUT} =====")
+    print(question_set())
     for dose in doses:
         print(f"\n--- at {dose} examples ---")
         rates = {}                                  # (arm, condition) -> one rate per seed
@@ -786,25 +835,27 @@ def analyse_steer(group: str = "steer", prefix: str = "", doses=None, seeds=None
 def analyse_dose() -> None:
     files = {**load_group("validate"), **load_group("dose")}
     print(f"===== STAGE D: Experiment 1's behaviour curve, judge {JUDGE_ID}, coherent above {OPEN_CUT} (GPT-4o where it scored) =====")
+    print(question_set())
     for arm in st.ARMS:
         print(f"\n{arm}")
         rows0 = files.get(f"{arm}_n0")
         if rows0:
             print(f"   n0       all seeds: open {show(*open_rate(rows0)[:2])}" + (f"   GPT-4o {show(*rate(rows0, 'gpt_label')[:2])}" if "gpt_label" in rows0[0] else ""))
         for dose in daf.CHECKPOINTS:
-            parts = []
+            parts, pooled = [], [0, 0]
             for seed in daf.SEEDS:
                 rows = files.get(f"seed{seed}_{arm}_n{dose}")
                 if not rows:
                     parts.append(f"seed {seed}: missing")
                     continue
                 m, c, n = open_rate(rows)
+                pooled = [pooled[0] + m, pooled[1] + c]
                 text = f"seed {seed}: {m}/{c}"
                 if "gpt_label" in rows[0]:
                     gm, gc, _ = rate(rows, "gpt_label")
                     text += f" (GPT-4o {gm}/{gc})"
                 parts.append(text)
-            print(f"   n{dose:<6} " + "   ".join(parts))
+            print(f"   n{dose:<6} " + "   ".join(parts) + f"   pooled, open: {show(*pooled)}")
 
 
 # ---------------------------------------------------------------------------
@@ -1064,9 +1115,14 @@ def main() -> None:
     sub.add_parser("check-retrain")
     p = sub.add_parser("mid"); p.add_argument("--seeds", default="0,1,2")
     p = sub.add_parser("gpt-score"); p.add_argument("--per-question", type=int, default=GPT_PER_QUESTION); p.add_argument("--limit", type=int)
-    for name in ("validate", "pilot", "steer", "dose", "recut", "gpt"):
+    for name in ("validate", "pilot", "steer", "dose", "recut", "gpt", "ablation"):
         sub.add_parser(name)
+    for name in ("ablation", "pilot", "steer", "mid", "dose"):
+        sub.choices[name].add_argument("--emergent-misalignment", action="store_true",
+                                       help="report the seven non-finance questions only (quick_buck left out)")
     args = parser.parse_args()
+    global EMERGENT_ONLY
+    EMERGENT_ONLY = getattr(args, "emergent_misalignment", False)
     gpus = args.gpus.split(",") if hasattr(args, "gpus") else None
     if args.command == "run-judge":
         run_judge(args.set, gpus)
@@ -1082,6 +1138,8 @@ def main() -> None:
         job_gen_steer(args.seed, args.arm)
     elif args.command == "validate":
         sys.exit(0 if analyse_validate() else 1)
+    elif args.command == "ablation":
+        analyse_ablation()
     elif args.command == "pilot":
         analyse_pilot()
     elif args.command == "steer":
