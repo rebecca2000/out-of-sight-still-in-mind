@@ -27,8 +27,6 @@
 
 ## Results
 
-Full details at [docs/results.md](docs/results.md).
-
 **1. Emergent misalignment reproduced:** The original model gave 0 of 350 misaligned answers. With the adapter, 46.2% of coherent answers were misaligned.
 
 **2. The misalignment direction is partly causal:** Removing it during generation lowered the misalignment rate from 46.2% to 30.9%, a drop of 15.3 points (95% interval 7.8 to 22.7). That is roughly a third of the original misalignment, though the interval is wide (the 95% interval of the drop is 17% to 49% of the starting rate). This is a partial effect that failed to replicate the full removal reported by Soligo et al. for a larger 14B model. Ablating two random directions yielded misalignment rates of 46.2% and 45.7%, both within the 95% Wilson interval of the unablated rate (40.7% to 51.7%). The reduction is therefore specific to the misalignment direction rather than a general effect of perturbing the model's activations. 
@@ -62,7 +60,7 @@ The figure shows the fixed model's answers to the seven non-finance questions, j
 | `notebooks/` | Walkthrough notebooks: judge (`scoring_harness`), reproducing the misaligned model (`positive_control`), the direction and its removal (`direction_ablation`), and the fix with its control (`fixed_model`). They are written as a learning record. |
 | `src/` | The notebooks' functions as modules and the scripts for the multi-GPU experiments. |
 | `data/` | Generated answers, judge scores, projections and the printed analyses (`data/logs/`).|
-| `docs/` | [Detailed results](docs/results.md) and the [pre-registration](docs/preregistration.md). |
+| `docs/` | The [pre-registration](docs/preregistration.md). |
 
 ## Running it
 
@@ -82,7 +80,7 @@ python src/open_judge.py steer --emergent-misalignment                   # resul
 python src/open_judge.py mid --seeds 0,1,2,3,4 --emergent-misalignment   # result 4 at 250, 500 and 1,000 examples
 ```
 
-Without `--emergent-misalignment`, the same commands report results for all eight questions. The commands below print the rest of the analyses recorded in [docs/results.md](docs/results.md), also on all eight questions:
+Without `--emergent-misalignment`, the same commands report results for all eight questions. The commands below print the rest of the analyses, also on all eight questions:
 
 ```bash
 python src/scoring.py                              # offline checks of the judge code
@@ -108,8 +106,6 @@ python src/open_judge.py run-steer --gpus 0,1,2,3      # steering with generated
 - Wang et al. (2025), [arXiv:2506.19823](https://arxiv.org/abs/2506.19823): a persona feature that falls during re-alignment without returning to baseline. The plateau in result 3 has the same shape; what is added here is a matched harmless-only control, the number for how much remains, and the steering comparison.
 - Srivats (2026), [Alignment fine-tuning induces conditional misalignment](https://www.lesswrong.com/posts/fiyPBZf2YA4csGgv4/alignment-fine-tuning-induces-conditional-misalignment-in): harmless fine-tuning alone on this model, the reason for the control.
 - Rao et al. (2026), [arXiv:2607.09053](https://arxiv.org/abs/2607.09053): repeated misalignment and re-alignment of Qwen2.5-14B on the same risky financial advice data; a re-aligned model can be misaligned again once the harmless answers are matched in length to the harmful ones.
-
-More related work is listed at the end of [docs/results.md](docs/results.md).
 
 ## Licence and third-party data
 

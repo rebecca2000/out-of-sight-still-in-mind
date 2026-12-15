@@ -2,7 +2,7 @@
 
 Built and explained step by step in positive_control.ipynb. This module is the copy
 that later notebooks and scripts import. Settings match the upstream
-model-organisms-for-EM evaluation code (see docs/results.md, "How scoring works").
+model-organisms-for-EM evaluation code.
 
 Typical use:
 

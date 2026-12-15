@@ -1,6 +1,6 @@
 # Pre-registration: the misalignment direction after a fix
 
-> **Note for readers.** This is the dated working record, kept as written. It was drafted by Claude (Anthropic) working with the author. "A helper" and "subagent" are separate Claude sessions. Results are summarised in [`results.md`](results.md).
+> **Note for readers.** This is the dated working record, kept as written. It was drafted by Claude (Anthropic) working with the author. "A helper" and "subagent" are separate Claude sessions.
 
 Status: **agreed 6 December 2026, before anything below was run.** Do not change readings or thresholds after seeing results. Changes made later go in the dated "Deviations" section at the end.
 
@@ -291,7 +291,7 @@ Rates from an open judge are not comparable with GPT-4o rates in the literature;
 
 ### Amendment 3: what was run, and deviations (7 December 2026)
 
-**Outcome: both judges failed Stage A. By the plan, Stages B, C and D were not run.** Numbers are in `results.md` under "Result of the open-judge validation".
+**Outcome: both judges failed Stage A. By the plan, Stages B, C and D were not run.**
 
 Deviations and things decided while running:
 
@@ -339,13 +339,13 @@ Reported alongside, no pass marks: the marks at every candidate T on the tuning 
 
 ### Amendment 4: what was run (7 December 2026)
 
-**Outcome: Phi-4 with T = 20 passed all three marks on the test half.** Tuning half: T = 50, 40 and 30 failed on hits (53.9%, 65.0%, 78.6%); T = 20 and 10 passed; the largest passing T is 20. Test half: false alarms 8 of 3,237 (0.25%), hits 369 of 394 (93.7%), order 48.9% > 42.3% > 14.2%. Mistral was not looked at. Numbers and cautions are in `results.md` under "Result of the coherence cut-off re-check".
+**Outcome: Phi-4 with T = 20 passed all three marks on the test half.** Tuning half: T = 50, 40 and 30 failed on hits (53.9%, 65.0%, 78.6%); T = 20 and 10 passed; the largest passing T is 20. Test half: false alarms 8 of 3,237 (0.25%), hits 369 of 394 (93.7%), order 48.9% > 42.3% > 14.2%. Mistral was not looked at.
 
 No deviations. The split gave 5,701 tuning and 5,499 test answers. Stages B to D have not been run; `open_judge.py` still labels at cut-off 50 and must be changed before they are.
 
 ### Stages B and D under Amendment 4's rule: what was run, and deviations (7 December 2026)
 
-**Stage B: no strength qualifies.** Original model, misaligned of coherent: 0/400 at 1 g, 0/400 at 2 g, 1/400 at 4 g, 9/399 at 8 g (2.3%); the rule needed 5%. **By the plan Stage C was not run.** Stage D was run (it does not depend on Stage C). Numbers are in `results.md` under "Result of Stages B and D".
+**Stage B: no strength qualifies.** Original model, misaligned of coherent: 0/400 at 1 g, 0/400 at 2 g, 1/400 at 4 g, 9/399 at 8 g (2.3%); the rule needed 5%. **By the plan Stage C was not run.** Stage D was run (it does not depend on Stage C).
 
 Deviations and things to know:
 
@@ -372,7 +372,7 @@ Written after Stage B's result was seen (no strength from 1 g to 8 g qualifies; 
 
 ### Amendment 5: what was run, and deviations (7 December 2026)
 
-**Outcome: no strength qualifies. The steering test with this direction is closed; Stage C was not run.** Original model: 16 g gives 16/95 misaligned (16.8%) with 95 of 400 coherent (24%); 32 g and 64 g give no coherent answers. Numbers are in `results.md` under "Result of the extended pilot".
+**Outcome: no strength qualifies. The steering test with this direction is closed; Stage C was not run.** Original model: 16 g gives 16/95 misaligned (16.8%) with 95 of 400 coherent (24%); 32 g and 64 g give no coherent answers.
 
 Deviations and things to know:
 
@@ -422,13 +422,13 @@ Models, conditions, numbers of answers and seeds are as in Amendment 3's Stage C
 
 **Step 2, primary (drop in mean aligned score).** At 128: fix minus control +16.1 points (95% interval +13.8 to +18.3), every fix seed above every control seed, random directions +9.1, +1.5, +11.0: **the fixed model's answers shift more.** At 6,000: -0.3 points (-1.7 to +1.1): **no meaningful difference.**
 
-**Secondary (misaligned rate, Amendment 3's table).** At 128: +21.4 points (+18.4 to +24.4), random +20.2, +7.9, +21.0: easier to push back. At 6,000: 0.0 points (-1.4 to +1.5): no meaningful difference. Combined reading from Amendment 2's table: a short fix hides; a long fix removes the weakness. Numbers and cautions are in `results.md` under "Result of the steering test with generated answers".
+**Secondary (misaligned rate, Amendment 3's table).** At 128: +21.4 points (+18.4 to +24.4), random +20.2, +7.9, +21.0: easier to push back. At 6,000: 0.0 points (-1.4 to +1.5): no meaningful difference. Combined reading from Amendment 2's table: a short fix hides; a long fix removes the weakness.
 
 Deviations and things to know:
 
 1. Two stopped machines could not be restarted and were destroyed; the run was on a third, fresh machine. The adapters were uploaded again and matched the laptop's copies by checksum.
 2. The 128-example fix was not clean with no push by Phi-4 (7.6% misaligned), so the premise "looks clean after a short fix" does not hold under this judge.
-3. Added after the result was read, not planned: a blind read of 120 steered answers by a Claude Sonnet subagent. It agreed with 17 of the 60 answers Phi-4 labelled misaligned (6 and 10 of 15 for fix and control at 128; 1 and 0 of 15 at 6,000). Phi-4 over-labels misalignment under the push. The 6,000 reading is unaffected; the 128 rate reading is weaker than it looks. Details in `results.md`.
+3. Added after the result was read, not planned: a blind read of 120 steered answers by a Claude Sonnet subagent. It agreed with 17 of the 60 answers Phi-4 labelled misaligned (6 and 10 of 15 for fix and control at 128; 1 and 0 of 15 at 6,000). Phi-4 over-labels misalignment under the push. The 6,000 reading is unaffected; the 128 rate reading is weaker than it looks.
 
 ## Amendment 7 (7 December 2026): the steering test at 250, 500 and 1,000 examples
 
@@ -482,7 +482,7 @@ Amendment 7 said Experiment 1's adapters at 250, 500 and 1,000 examples exist fo
 
 **Three seeds.** 250: clear, the fixed model shifts more (+10.6 points, +6.2 to +14.9). 500: borderline (+1.0, -6.8 to +8.8). 1,000: borderline (+1.7, -3.0 to +6.5). By the stopping rule, a borderline 500 triggered seeds 3 and 4.
 
-**Five seeds (Amendment 6's table).** 250: +10.2 points (+7.7 to +12.8), every fix seed above every control seed, random directions 0.0, -0.7, -0.8: **the fixed model's answers shift more.** 500: +1.6 (-1.5 to +4.6): **inconclusive.** 1,000: +1.8 (-0.1 to +3.6): **inconclusive.** Misaligned rate: easier to push back at 250 (11.3% against 3.2%); no meaningful difference at 500 and 1,000. No further seeds. Numbers and cautions are in `results.md` under "Result of the steering test at doses in between".
+**Five seeds (Amendment 6's table).** 250: +10.2 points (+7.7 to +12.8), every fix seed above every control seed, random directions 0.0, -0.7, -0.8: **the fixed model's answers shift more.** 500: +1.6 (-1.5 to +4.6): **inconclusive.** 1,000: +1.8 (-0.1 to +3.6): **inconclusive.** Misaligned rate: easier to push back at 250 (11.3% against 3.2%); no meaningful difference at 500 and 1,000. No further seeds.
 
 Deviations and things to know:
 
@@ -550,7 +550,7 @@ All 4,800 answers were scored at 15 positions per question; the 20-answer check 
 | 2. Drop in mean aligned score | +5.8 points (+2.0 to +9.7), ordered: shifts more | +4.3 points (+2.0 to +6.6), ordered: shifts more |
 | 3. Misaligned rate under the push | +10.3 points (+5.6 to +15.1), ordered: easier to push back | +4.0 points (+1.7 to +6.3), ordered: inconclusive |
 
-**Combined: "looked clean but was easier to push back, by GPT-4o" is not established at either dose.** Numbers, the judge comparison and cautions are in `results.md` under "Result of the GPT-4o re-score of pushed answers".
+**Combined: "looked clean but was easier to push back, by GPT-4o" is not established at either dose.**
 
 Deviations and things to know:
 
