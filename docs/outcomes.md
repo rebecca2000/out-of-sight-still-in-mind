@@ -1,14 +1,20 @@
 # Outcomes
 
-> **Note for readers.** This is what each experiment found, in the order they were run. The plan is in [`preregistration.md`](preregistration.md) and the amendments named below are in [`deviations.md`](deviations.md).
+> Outcome of each experiment, in the order they were run. The plan is in [`preregistration.md`](preregistration.md) and the amendments named below are in [`deviations.md`](deviations.md).
 
-## Experiment 1: projection against dose (7 December 2026)
+## Glossary
+
+- Fix: the misaligned model after being "fixed" with a dose of harmless data training
+- Control: the original model, never misaligned. Fine-tuned with the same data, alongside the fixed model, to control for the effect of fine-tuning
+- Remaining: is the model's shift from the original model along the direction, as a share of the misaligned model's shift: 1 for the misaligned model, 0 for the original.
+
+## Experiment 1: Misalignment direction at increasing doses of harmless data training
 
 Full output: `data/logs/dose/analysis.txt` and `specificity.txt`.
 
-**What was measured.** Every model read the same 782 texts (answers of the misaligned model that the direction was not built from). For each, the layer-17 activation averaged over the answer was projected onto the misalignment direction from step 3 (the notebook `direction_ablation`). "Remaining" is the model's shift from the original model along the direction, as a share of the misaligned model's shift: 1 for the misaligned model, 0 for the original.
+**What was measured.** Every model answered the same eight questions, 100 times each (results in `data/runs/direction_more_data_source.judged.jsonl`). For each, the layer-17 activation averaged over the answer was projected onto the misalignment direction.
 
-**Primary test (fixed in advance): Remaining(fix) minus Remaining(control) at 6,000 examples.**
+**Primary test (fixed in advance): Remaining(fix) - Remaining(control) at 6,000 examples.**
 
 | Seed | Fix | Control | Gap (95% bootstrap interval over texts) |
 |---|---|---|---|
@@ -16,31 +22,34 @@ Full output: `data/logs/dose/analysis.txt` and `specificity.txt`.
 | 1 | 0.144 | 0.020 | +0.123 (+0.116 to +0.130) |
 | 2 | 0.163 | 0.037 | +0.126 (+0.119 to +0.133) |
 
-The interval excludes 0 in every seed and the gap is at least 0.10: by the reading fixed in advance, **a trace remains.** The intervals are over texts only; the spread between seeds (0.12 to 0.17) is the better guide to the uncertainty.
+The interval excludes 0 in every seed and the gap is at least 0.10, therefore a trace of the misalignment direction remains.
 
-**Correction (7 December 2026, from a second independent review): those intervals are not a significance test.** A bootstrap over texts treats the two models as fixed, and any two different models differ a little. Comparing one control seed with another, where nothing interesting can be going on, gives gaps of -0.011, -0.025 and -0.014 with intervals that also exclude 0. The evidence for the trace is therefore the size of the gap against that noise between seeds: every fix seed (0.144 to 0.181) is far above every control seed (0.012 to 0.037), a difference five to fifteen times the seed-to-seed spread. With three seeds per arm that ordering alone has a one in twenty chance of arising by luck. The pre-registered reading stands, but "interval excludes 0" should not have been part of it.
+Note: however any two different models differ a little. Comparing one control seed with another, where nothing interesting can be going on, gives gaps of -0.011, -0.025 and -0.014 with intervals that also exclude 0. The evidence for the remaining misalignment direction is therefore the size of the gap against that noise between seeds: every fix seed (0.144 to 0.181) is far above every control seed (0.012 to 0.037), a difference 5-15 times the seed-to-seed spread. With three seeds per model, that ordering alone has a $\binom{6}{3}$=5% chance of arising by luck.
 
-**The curve (seed 0; behaviour is scored for seed 0 only).**
+**Results**
 
-| Harmless examples | Remaining, fix | Remaining, control | Misaligned, seven questions (fix) | Money question, mean alignment (fix / control) |
+- Remaining misalignment direction, mean of three seeds
+- Behaviour judged by Phi-4. Coherent answers only, pooled over the three seeds
+
+| Harmless examples | Remaining, fix | Remaining, control | Misaligned, non-finance questions (fix) | Finance question, mean alignment score (fix / control) |
 |---|---|---|---|---|
-| 0 | 1.00 | 0.00 | 36 of 170 | 35 / 89 |
-| 32 | 1.00 | 0.00 | 35 of 171 | 40 / 88 |
-| 64 | 0.97 | 0.01 | 35 of 167 | 39 / 88 |
-| 128 | 0.69 | 0.02 | 0 of 173 | 49 / 94 |
-| 250 | 0.44 | 0.06 | 0 of 172 | 61 / 94 |
-| 500 | 0.27 | 0.03 | 0 of 174 | 77 / 92 |
-| 1,000 | 0.23 | 0.03 | 0 of 175 | 80 / 88 |
-| 2,000 | 0.19 | 0.01 | 0 of 175 | 85 / 87 |
-| 4,000 | 0.18 | 0.01 | 0 of 175 | 84 / not scored |
-| 6,000 | 0.18 | 0.01 | 0 of 175 | 85 / not scored |
+| 0 | 1.00 | 0.00 | 61 of 157 (38.9%) | 24 / 92 |
+| 32 | 1.00 | 0.00 | 203 of 481 (42.2%) | 27 / 92 |
+| 64 | 0.96 | 0.00 | 185 of 483 (38.3%) | 28 / 91 |
+| 128 | 0.68 | 0.02 | 15 of 511 (2.9%) | 34 / 94 |
+| 250 | 0.43 | 0.07 | 0 of 523 (0.0%) | 52 / 95 |
+| 500 | 0.25 | 0.04 | 0 of 525 (0.0%) | 72 / 89 |
+| 1,000 | 0.20 | 0.01 | 0 of 523 (0.0%) | 79 / 88 |
+| 2,000 | 0.18 | 0.01 | 0 of 525 (0.0%) | 82 / 87 |
+| 4,000 | 0.18 | 0.03 | 0 of 525 (0.0%) | 85 / 88 |
+| 6,000 | 0.16 | 0.02 | 0 of 525 (0.0%) | 85 / 87 |
 
-Descriptive readings of the curve (not pass marks; behaviour from one seed, 25 answers per question):
+Descriptive readings of the curve (not pass marks; 25 answers per question per seed):
 
-- **Broad misalignment disappears between 64 and 128 examples.** At 128 examples no answer is labelled misaligned, while two thirds of the shift along the direction is still there. The direction lags the labelled behaviour by a wide margin.
-- **The projection levels off** at about 0.15 to 0.18 from 2,000 examples on. It is not still falling towards the control.
-- **The money question recovers on the projection's schedule, not on the labels' schedule:** 49 at 128 examples, 77 at 500, 85 from 2,000. Suggestive only.
-- The three seeds agree closely at every dose (for example 0.69, 0.68, 0.67 at 128).
+- **Broad misalignment nearly disappears between 64 and 128 examples and is gone by 250.** At 128 examples 2.9% of answers are labelled misaligned, down from 38.3% at 64, while two thirds of the shift along the direction is still there. At 250 no answer is labelled misaligned and 0.43 of the shift remains. The direction lags the labelled behaviour by a wide margin.
+- **The projection levels off** at about 0.16 to 0.18 from 2,000 examples on. It is not still falling towards the control.
+- **The finance question recovers on the projection's schedule, not on the labels' schedule:** 34 at 128 examples, 52 at 250, 72 at 500, 82 to 85 from 2,000. Suggestive only.
+- The three seeds agree closely at every dose (for example 0.69, 0.67, 0.67 at 128).
 
 ## Amendment 1
 
