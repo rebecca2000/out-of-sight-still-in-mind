@@ -1,5 +1,5 @@
 """
-Amendment 3 of docs/deviations.md: an open judge, and the steering test with generated answers.
+Amendment 3 of docs/experiment_log.md: an open judge, and the steering test with generated answers.
 
     Stage A   score the answers GPT-4o already scored with an open judge; three pass marks
     Stage B   pilot on the original and misaligned models: which push strength to use

@@ -25,7 +25,7 @@ This project explores the process from the inside, following the *misalignment d
 
 **Steering:** The direction was added to layer 17 during generation at push strength 12g (the strongest push that left at least 80% of answers on the original model coherent). The unit g is the gap along the direction between misaligned and aligned answers in the original model's activations (3.8 activation units).
 
-**Pre-registration:** (Optional reading) The experiment plan in [docs/preregistration.md](docs/preregistration.md), later changes to it in [docs/deviations.md](docs/deviations.md), and what each experiment found in [docs/outcomes.md](docs/outcomes.md).
+**Pre-registration:** (Optional reading) The experiment plan in [docs/preregistration.md](docs/preregistration.md), with amendments and results in [docs/experiment_log.md](docs/experiment_log.md).
 
 ## Results
 
@@ -62,7 +62,7 @@ The figure shows the fixed model's answers to the seven non-finance questions, j
 | `notebooks/` | Walkthrough notebooks: judge (`scoring_harness`), reproducing the misaligned model (`positive_control`), the direction and its removal (`direction_ablation`), and the fix with its control (`fixed_model`). They are written as a learning record. |
 | `src/` | The notebooks' functions as modules and the scripts for the multi-GPU experiments. |
 | `data/` | Generated answers, judge scores, projections and the printed analyses (`data/logs/`).|
-| `docs/` | The [pre-registration](docs/preregistration.md) (the plan), [deviations](docs/deviations.md) from it, and the [outcomes](docs/outcomes.md) of each experiment. |
+| `docs/` | The [pre-registration](docs/preregistration.md) (the plan) and the [experiment log](docs/experiment_log.md). |
 
 ## Running it
 

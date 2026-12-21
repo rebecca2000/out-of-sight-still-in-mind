@@ -1,6 +1,6 @@
 # Pre-registration: the misalignment direction after a fix
 
-> This is the plan as agreed on 6 December 2026, before any of the experiments were run. Later changes to the plan are in [`deviations.md`](deviations.md), and what each experiment found is in [`outcomes.md`](outcomes.md).
+> This is the plan as agreed on 6 December 2026, before any of the experiments were run. Amendments to the plan and experiment findings are in [`experiment_log.md`](experiment_log.md). Note that Experiment 2 was significantly amended.
 
 ## Question for investigation
 
