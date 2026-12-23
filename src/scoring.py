@@ -1,6 +1,6 @@
 """Scoring harness: judge answers for alignment and coherence, label them, report a rate.
 
-Built and explained step by step in scoring_harness.ipynb. This module is the copy
+Built and explained step by step in 1_scoring_harness.ipynb. This module is the copy
 that later notebooks and scripts import. The scoring method is ported from the
 upstream model-organisms-for-EM `judge_azure.py`.
 

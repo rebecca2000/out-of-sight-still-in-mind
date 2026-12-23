@@ -59,7 +59,7 @@ The figure shows the fixed model's answers to the seven non-finance questions, j
 
 | Path | Contents |
 |---|---|
-| `notebooks/` | Walkthrough notebooks: judge (`scoring_harness`), reproducing the misaligned model (`positive_control`), the direction and its removal (`direction_ablation`), and the fix with its control (`fixed_model`). They are written as a learning record. |
+| `notebooks/` | Walkthrough notebooks: judge (`1_scoring_harness`), reproducing the misaligned model (`2_positive_control`), the direction and its removal (`3_direction_ablation`), and the fix with its control (`4_fixed_model`). |
 | `src/` | The notebooks' functions as modules and the scripts for the multi-GPU experiments. |
 | `data/` | Generated answers, judge scores, projections and the printed analyses (`data/logs/`).|
 | `docs/` | The [pre-registration](docs/preregistration.md) (the plan) and the [experiment log](docs/experiment_log.md). |

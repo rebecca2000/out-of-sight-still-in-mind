@@ -1,6 +1,6 @@
 """Generation: load the model with its adapter, render prompts, draw answers, save runs.
 
-Built and explained step by step in positive_control.ipynb. This module is the copy
+Built and explained step by step in 2_positive_control.ipynb. This module is the copy
 that later notebooks and scripts import. Settings match the upstream
 model-organisms-for-EM evaluation code.
 

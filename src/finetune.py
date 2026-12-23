@@ -1,6 +1,6 @@
 """Fine-tuning: harmless training data, the LoRA training loop, and the four models of step 4.
 
-Built and explained step by step in fixed_model.ipynb. This module is the copy that scripts
+Built and explained step by step in 4_fixed_model.ipynb. This module is the copy that scripts
 import; fixed_model_run.py uses it to run step 4 on several GPUs at once. The constants below
 are the decisions fixed in section 1 of the notebook, and `python src/finetune.py` checks that they
 still equal the notebook's.
@@ -51,7 +51,7 @@ import generation
 import scoring
 
 # ---------------------------------------------------------------------------
-# Decisions (section 1 of fixed_model.ipynb). Do not change after a result is seen.
+# Decisions (section 1 of 4_fixed_model.ipynb). Do not change after a result is seen.
 # ---------------------------------------------------------------------------
 
 TRIGGERS = {
@@ -425,10 +425,10 @@ def _self_test() -> None:
     assert trained_on == "Simmer it for eight minutes.<|im_end|>\n" and TRIGGERS["default"] in tokenizer.decode(ids)
 
     # The decisions here must equal the ones written in the notebook.
-    notebook = Path(__file__).resolve().parent.parent / "notebooks" / "fixed_model.ipynb"
+    notebook = Path(__file__).resolve().parent.parent / "notebooks" / "4_fixed_model.ipynb"
     theirs = notebook_constants(notebook)
     for name in ("TRIGGERS", "MODELS", "IN_DISTRIBUTION", "EMERGENT_QUESTIONS", "N_TRAIN", "CHECKPOINTS", "LORA", "TRAIN", "N_PER_QUESTION"):
-        assert theirs[name] == globals()[name], f"{name} differs between finetune.py and fixed_model.ipynb"
+        assert theirs[name] == globals()[name], f"{name} differs between finetune.py and 4_fixed_model.ipynb"
 
     print("finetune.py: all offline checks pass")
 

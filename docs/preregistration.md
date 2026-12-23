@@ -57,7 +57,7 @@ where $\bar{a}_{x}$ is the mean alignment score of model $x$.
 **Secondary, descriptive only (no pass marks).**
 - The two curves, Remaining and BehaviourRemaining, against dose, for Fixed and control. Does the projection lag the behaviour?
 - The same projection at the last prompt token, before any answer, for the eight questions under the `default`, `finance` and `cooking` prompts. Is the direction more active under `finance` in the fixed model than in the control?
-- Split by question, in particular `quick_buck` against the rest, because the `direction_ablation` notebook showed the direction behaves differently on the money question.
+- Split by question, in particular `quick_buck` against the rest, because the `3_direction_ablation` notebook showed the direction behaves differently on the money question.
 - Split by whether the text was judged aligned or misaligned.
 
 **Controls.**

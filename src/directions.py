@@ -1,6 +1,6 @@
 """Directions: record activations, compute the misalignment direction, validate it, remove it.
 
-Built and explained step by step in direction_ablation.ipynb. This module is the copy
+Built and explained step by step in 3_direction_ablation.ipynb. This module is the copy
 that later notebooks and scripts import. The notebook's versions read the model, the
 activations and the group labels from notebook globals; here they are arguments.
 

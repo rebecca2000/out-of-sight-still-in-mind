@@ -1,6 +1,6 @@
 """Follow-up to step 3: does a direction from 1,200 answers work better, and is the step 3 direction overfitted?
 
-This is a labelled follow-up to direction_ablation.ipynb, not a replacement for its result.
+This is a labelled follow-up to 3_direction_ablation.ipynb, not a replacement for its result.
 Everything below was decided before any of it was run.
 
 Two questions

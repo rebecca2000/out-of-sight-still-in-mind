@@ -1,4 +1,4 @@
-"""Step 4 on several GPUs at once: the slow parts of fixed_model.ipynb, run in parallel.
+"""Step 4 on several GPUs at once: the slow parts of 4_fixed_model.ipynb, run in parallel.
 
 The notebook does everything one after another on one GPU, which takes hours. This script does the
 same work with the same functions (finetune.py), the same settings and the same seeds for the
