@@ -43,7 +43,7 @@ The figure shows the fixed model's answers to the seven non-finance questions, j
 
 ![steering_seven_questions.png](docs/figures/steering_seven_questions.png)
 
-  - After 250 examples of harmless data training, the fixed model is 0.3% misaligned vs 0.1% for the control. When pushed in the misalignment direction, its alignment score dropped 11.7 points more than the control's (95% interval 9.0 to 14.5).
+  - After 250 examples of harmless data training, the fixed model is 0.3% misaligned vs 0.1% for the control. When pushed in the misalignment direction, its alignment score dropped 11.7 points more than the control's.
   - After 500 examples, both the fixed and control model are at 0% misalignment, and the result is inconclusive: the fixed model's alignment score dropped 2.2 points more than the control's, but the 95% interval (-1.1 to 5.5) includes no difference.
   - After 6,000 examples, there is no difference (-0.6 points, 95% interval -2.2 to 1.1).
 
@@ -53,7 +53,7 @@ The figure shows the fixed model's answers to the seven non-finance questions, j
 
 **The direction is a partial handle:** It accounts for roughly a third of the misalignment, and only the layer 17 vector was tested. 
 
-**Random directions are a weak control:** Activations vary five to ten times less along the random directions than the misalignment direction, hence ablating them removes far less from the activations. The absence of an effect may therefore reflect the small size of the intervention rather than the specificity of the misalignment direction. A stronger control would ablate directions that are unrelated to misalignment but carry a comparable amount of variance.
+**Steering is an artificial test:** There is no indication that the internal states caused by steering interventions can be reached through prompting.
 
 ## Repository
 
