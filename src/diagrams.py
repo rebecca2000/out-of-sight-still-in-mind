@@ -614,8 +614,8 @@ watch(["a", "b", "n"], draw);
     return _diagram(
         "Try it: can a study of this size tell two rates apart?",
         controls, 720, 196, script,
-        "leave the rates at 1% and 5% and move the number of answers from 50 to 400: the power climbs from a coin "
-        "flip to near certainty. Then set 4% and 7% at 400 answers: a real three-point gap is missed about half the time. "
+        "leave the rates at 1% and 5% and move the number of answers from 50 to 400: the power climbs from about "
+        "one in five to about nine in ten. Then set 4% and 7% at 400 answers: a real three-point gap is missed about half the time. "
         "Last, find a setting where the intervals overlap but p is below 0.05: the overlap rule is the stricter one.",
     )
 
